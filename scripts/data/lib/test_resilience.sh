@@ -37,14 +37,32 @@ prepare_queue_dirs "$QUEUE_DIR"
 echo 'PASS: interrupted and failed files recovered for retry.'
 
 CDN_AUTO_MEMINFO_FILE="$TEST_ROOT/meminfo"
+# Below light harvest floor → blocked for everything.
 printf 'MemAvailable: 100000 kB\n' > "$CDN_AUTO_MEMINFO_FILE"
 if background_memory_ready; then exit 1; fi
-printf 'MemAvailable: 1000000 kB\n' > "$CDN_AUTO_MEMINFO_FILE"
+if harvest_memory_tier; then exit 1; fi
+[[ "$HARVEST_MEMORY_TIER" == none ]]
+# Between light and full → assessment-only harvest allowed; dispatch still waits.
+printf 'MemAvailable: 300000 kB\n' > "$CDN_AUTO_MEMINFO_FILE"
+if background_memory_ready; then exit 1; fi
+harvest_memory_tier
+[[ "$HARVEST_MEMORY_TIER" == light ]]
+# At/above full threshold → full harvest + background upload ready.
+printf 'MemAvailable: 600000 kB\n' > "$CDN_AUTO_MEMINFO_FILE"
 background_memory_ready
-echo 'PASS: background work waits for safe available memory.'
+harvest_memory_tier
+[[ "$HARVEST_MEMORY_TIER" == full ]]
+# Custom floors: dispatch can be lowered independently of harvest full.
+CDN_AUTO_BG_MEM_MIN_KB=200000
+background_memory_ready
+unset CDN_AUTO_BG_MEM_MIN_KB
+CDN_AUTO_BG_MEM_MIN_KB="${CDN_AUTO_HARVEST_FULL_MEM_KB}"
+echo 'PASS: memory tiers — none / light (assessments) / full; bg gate configurable.'
 mkdir -p "$TEST_ROOT/data"
 CDN_AUTO_MIN_FREE_KB=100
 CDN_AUTO_RESUME_FREE_KB=200
+# Disk gate is independent of memory (low RAM must not block disk recovery checks).
+printf 'MemAvailable: 100000 kB\n' > "$CDN_AUTO_MEMINFO_FILE"
 df() { printf 'Filesystem 1024-blocks Used Available Capacity Mounted\nroot 1000 950 50 95%% /\n'; }
 if harvest_storage_ready "$TEST_ROOT/data" "$QUEUE_DIR"; then exit 1; fi
 [[ -f "$QUEUE_DIR/.harvest_storage_paused" ]]

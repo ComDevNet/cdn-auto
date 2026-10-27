@@ -166,6 +166,12 @@ LAST_U=$(tr -d '\r\n' < "$QUEUE_DIR/.last_upload_ok" 2>/dev/null || true)
 if [[ -f "$QUEUE_DIR/.harvest_storage_paused" ]]; then
   echo "  Collection paused for storage: $(cat "$QUEUE_DIR/.harvest_storage_paused")"
 fi
+if [[ -f "$QUEUE_DIR/.last_harvest_memory_blocked" ]]; then
+  echo "  Last harvest memory-blocked: $(tr -d '\r\n' < "$QUEUE_DIR/.last_harvest_memory_blocked")"
+fi
+if [[ -f "$QUEUE_DIR/.last_harvest_light" ]]; then
+  echo "  Last light harvest (assessments only): $(tr -d '\r\n' < "$QUEUE_DIR/.last_harvest_light")"
+fi
 echo "  Last dispatch attempt: $(cat "$QUEUE_DIR/.last_dispatch_attempt" 2>/dev/null || echo '<never>')"
 echo "  Last dispatch error: $(cat "$QUEUE_DIR/.last_dispatch_error" 2>/dev/null || echo '<never>')"
 echo "  Last harvest OK : ${LAST_H:-<never>}"

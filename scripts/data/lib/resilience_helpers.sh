@@ -1,16 +1,60 @@
 #!/bin/bash
 
-background_memory_ready() {
-  local available memfile="${CDN_AUTO_MEMINFO_FILE:-/proc/meminfo}"
-  available="$(awk '/^MemAvailable:/ {print $2}' "$memfile" 2>/dev/null || true)"
-  if [[ ! "$available" =~ ^[0-9]+$ ]] || (( available < 786432 )); then
-    log "[memory] Background work deferred until at least 768MiB is available; data stays queued."
-    return 1
-  fi
+# Memory gates (MemAvailable KiB from /proc/meminfo). Override via env on tight or roomy Pis.
+# Light harvest (~256MiB): OC4D assessments only — small DB/API pull + enqueue.
+# Full harvest / background upload (~512MiB): RACHEL + ModuleGaze collect/process + dispatch/cleanup.
+# Previous hard 768MiB gate blocked all afternoon on 2GB devices with oc4d + other Next apps.
+CDN_AUTO_HARVEST_LIGHT_MEM_KB="${CDN_AUTO_HARVEST_LIGHT_MEM_KB:-262144}"   # 256 MiB
+CDN_AUTO_HARVEST_FULL_MEM_KB="${CDN_AUTO_HARVEST_FULL_MEM_KB:-524288}"     # 512 MiB
+# Uploads (esp. small OC4D assessment CSVs) may proceed below full-harvest headroom.
+CDN_AUTO_BG_MEM_MIN_KB="${CDN_AUTO_BG_MEM_MIN_KB:-393216}"                 # 384 MiB
+
+mem_available_kb() {
+  local memfile="${CDN_AUTO_MEMINFO_FILE:-/proc/meminfo}"
+  awk '/^MemAvailable:/ {print $2}' "$memfile" 2>/dev/null || true
 }
 
+_kb_to_mib() {
+  local kb="${1:-0}"
+  echo $(( (kb + 512) / 1024 ))
+}
+
+# Dispatch / verified-cleanup / other background work that should wait for fuller headroom.
+background_memory_ready() {
+  local available min_kb="${CDN_AUTO_BG_MEM_MIN_KB}"
+  available="$(mem_available_kb)"
+  if [[ ! "$available" =~ ^[0-9]+$ ]] || (( available < min_kb )); then
+    log "[memory] Background work deferred until at least $(_kb_to_mib "$min_kb")MiB is available; data stays queued."
+    return 1
+  fi
+  return 0
+}
+
+# Sets HARVEST_MEMORY_TIER to full|light|none. Exit 0 for full/light, 1 for none.
+# Tier is a global (not stdout) so log lines are not captured by callers.
+harvest_memory_tier() {
+  local available light_kb="${CDN_AUTO_HARVEST_LIGHT_MEM_KB}" full_kb="${CDN_AUTO_HARVEST_FULL_MEM_KB}"
+  HARVEST_MEMORY_TIER=none
+  available="$(mem_available_kb)"
+  if [[ ! "$available" =~ ^[0-9]+$ ]]; then
+    log "[memory] Cannot read MemAvailable; deferring harvest."
+    return 1
+  fi
+  if (( available >= full_kb )); then
+    HARVEST_MEMORY_TIER=full
+    return 0
+  fi
+  if (( available >= light_kb )); then
+    HARVEST_MEMORY_TIER=light
+    log "[memory] Light harvest only: MemAvailable=${available}kB (<$(_kb_to_mib "$full_kb")MiB full / >=$(_kb_to_mib "$light_kb")MiB light). Skipping RACHEL/ModuleGaze; running OC4D assessments."
+    return 0
+  fi
+  log "[memory] Harvest deferred until at least $(_kb_to_mib "$light_kb")MiB is available (have ${available}kB); data stays queued."
+  return 1
+}
+
+# Disk pressure only. Memory tiering is separate (harvest_memory_tier).
 harvest_storage_ready() {
-  background_memory_ready || return 1
   local data_dir="$1" queue_root="$2"
   local min_kb="${CDN_AUTO_MIN_FREE_KB:-5242880}"
   local resume_kb="${CDN_AUTO_RESUME_FREE_KB:-8388608}"

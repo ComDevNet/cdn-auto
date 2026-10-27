@@ -446,14 +446,23 @@ run_harvest() {
     write_queue_marker "$QUEUE_DIR" "last_harvest_storage_blocked"
     return 0
   fi
-  process_rachel_logs
-  if [[ -n "$FINAL_CSV" ]]; then
-    queue_one "$FINAL_CSV" "$QUEUE_DIR" "RACHEL" "$NEW_FOLDER"
+  if ! harvest_memory_tier; then
+    write_queue_marker "$QUEUE_DIR" "last_harvest_memory_blocked"
+    return 0
   fi
-  process_modulegaze_logs
+  if [[ "$HARVEST_MEMORY_TIER" == full ]]; then
+    process_rachel_logs
+    if [[ -n "$FINAL_CSV" ]]; then
+      queue_one "$FINAL_CSV" "$QUEUE_DIR" "RACHEL" "$NEW_FOLDER"
+    fi
+    process_modulegaze_logs
+  else
+    # light: keep assessments flowing on memory-tight 2GB Pis; defer heavy log processing.
+    write_queue_marker "$QUEUE_DIR" "last_harvest_light"
+  fi
   process_oc4d_assessments
   write_queue_marker "$QUEUE_DIR" "last_harvest_ok"
-  log "[harvest] Done. Pending RACHEL=$(count_queue_state "$QUEUE_DIR" RACHEL pending) ModuleGaze=$(count_queue_state "$QUEUE_DIR" ModuleGaze pending) OC4D=$(count_queue_state "$QUEUE_DIR" OC4DAssessments pending)"
+  log "[harvest] Done (tier=$HARVEST_MEMORY_TIER). Pending RACHEL=$(count_queue_state "$QUEUE_DIR" RACHEL pending) ModuleGaze=$(count_queue_state "$QUEUE_DIR" ModuleGaze pending) OC4D=$(count_queue_state "$QUEUE_DIR" OC4DAssessments pending)"
 }
 
 run_dispatch() {

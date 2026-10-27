@@ -11,7 +11,8 @@ Canonical contracts: [docs/DEVELOPER-WIKI.md](../../../docs/DEVELOPER-WIKI.md).
 ## Key features
 
 - Separate harvester + dispatcher systemd timers (power-cycle safe)
-- Harvest and dispatch run with low CPU weight and idle disk priority so the web server takes precedence
+- Harvest and dispatch run with low CPU weight and idle disk priority (`Nice=10`, `IOSchedulingClass=idle`) so the web server takes precedence
+- Tiered MemAvailable gates: light harvest (OC4D assessments only) from ~256 MiB; full RACHEL/ModuleGaze from ~512 MiB; dispatch from ~384 MiB (env-overridable; no `drop_caches`)
 - Harvest works offline: collect → process → filter → enqueue only
 - Durable queue under `00_DATA/00_UPLOAD_QUEUE/{stage}/{pending,uploading,completed,failed}/`
 - Configurable `UPLOAD_WINDOW` (`always` or `HH:MM-HH:MM`)
@@ -37,6 +38,7 @@ The installer adds daily rotation for `/var/log/v5_log_processor/automation.log`
 - `RUN_INTERVAL` / `HARVEST_INTERVAL`: seconds (near-realtime presets: 900 / 1800 / 3600)
 - `UPLOAD_WINDOW`: `always` or `HH:MM-HH:MM` (near-realtime forces `always`; daily default `00:00-01:00`)
 - OC4D: see [config/README.md](../../../config/README.md) — assessments are **DB-first** with API fallback; students/assessments auto-map when possible
+- Memory (optional env, KiB MemAvailable): `CDN_AUTO_HARVEST_LIGHT_MEM_KB` (default 262144), `CDN_AUTO_HARVEST_FULL_MEM_KB` (524288), `CDN_AUTO_BG_MEM_MIN_KB` (393216 for dispatch/cleanup)
 
 ## Commands
 
