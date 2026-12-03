@@ -6,7 +6,8 @@
 - [oc4d/api-credentials.example](./oc4d/api-credentials.example) — optional API login file (`OC4D_API_IDENTIFIER` / `OC4D_API_PASSWORD`)
 - [oc4d/module-map.csv](./oc4d/module-map.csv) — ModuleGaze moduleId → display name fallback
 - `oc4d/student-map.csv` / `oc4d/assessment-map.csv` — created locally on configure when missing; gitignored. Prefer cloud auto-map; treat these as overrides.
-- `oc4d/database.url` (optional) — Postgres URL for DB-first assessment harvest; gitignored if present
+- `oc4d/database.url` / `.database.url` (optional) — Postgres URL for DB-first assessment harvest; **gitignored**
+- `oc4d/api-credentials` (optional live file from the example) — **gitignored**; keep `chmod 600`
 
 ## Ownership & permissions
 
@@ -66,7 +67,18 @@ Not always prompted by configure; may be set manually in `automation.conf` or th
 | `OC4D_API_TAKE` | `2000` | |
 | `OC4D_API_START_DATE` | `2020-01-01` | |
 | `OC4D_SCHEME_DELIVERY_VERSION` | `2` | Marking-scheme redelivery |
-| `QUEUE_COMPLETED_RETENTION_DAYS` | `7` | |
+| `QUEUE_COMPLETED_RETENTION_DAYS` | `7` | Declared but unused by flush (`purge_completed_queue` is a no-op); completed copies are removed by `cdn-auto-s3-verified-cleanup.timer` after S3 identity checks |
+| `MODULEGAZE_SUBFOLDER` | | Optional extra S3 path segment under `ModuleGaze/` (read by upload helpers; not prompted by configure) |
+| `CDN_AUTO_CLEANUP_TIMER` | prefer `cdn-auto-s3-verified-cleanup.timer` | Override for repair scripts; default string in `repair_storage_blowup.sh` still says `cdn-auto-s3-cleanup.timer` (legacy name) |
+| `OC4D_API_TAKE` / `OC4D_API_START_DATE` / `OC4D_MARKING_SCHEMES_ENABLED` | processor defaults | Read by `assessment.py` from **its process environment**, but `runner.sh` does **not** forward them from `automation.conf` — setting only in conf has no effect on automated harvest |
 | `AWS_PROFILE` / `AWS_REGION` | | AWS CLI |
 
-Canonical narrative: [docs/DEVELOPER-WIKI.md](../docs/DEVELOPER-WIKI.md).
+### Configure rewrite warning
+
+`configure.sh` rewrites `automation.conf` from a fixed key list. Hand-added optional keys are **dropped** on the next configure save — re-add them afterward or export them in the systemd/service environment.
+
+### Shell-sourced config
+
+`runner.sh` loads `automation.conf` with `source`. Values are shell code. Prefer configure prompts (still use double-quoted writes — avoid `$(...)` / backticks in free-text fields). Invalid `UPLOAD_WINDOW` values are logged and treated as **always open** (`s3_helpers.sh` `upload_window_open`).
+
+Canonical narrative: [configuration wiki](../docs/wiki/04-configuration/automation-conf.md) · [docs hub](../docs/README.md) · [DEVELOPER-WIKI.md](../docs/DEVELOPER-WIKI.md).

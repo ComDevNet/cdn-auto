@@ -10,10 +10,14 @@ Collect server logs from:
 
 Outputs
 
-- Creates a run folder in 00_DATA named LOCATION_logs_YYYY_MM_DD, or LOCATION_modulegaze_logs_YYYY_MM_DD for ModuleGaze
+- Creates a run folder in `00_DATA`:
+  - `collection/all.sh` (menu Collect → all types): always `{LOCATION}_logs_YYYY_MM_DD` — including ModuleGaze option 5
+  - Dedicated ModuleGaze path `scripts/data/all/v5/collection.sh` and automation harvest: `{LOCATION}_modulegaze_logs_YYYY_MM_DD` (required by `all/v5/process/logs.sh`, which only lists `*modulegaze*logs*`)
 - Copies relevant files there
 - Decompresses any .gz files in-place for the existing server log processors
 - Skips exception logs (e.g., oc4d-exceptions-*.log) to avoid noise
+
+**Pitfall:** After Collect → ModuleGaze via `collection/all.sh`, the hand-off into `v5/process/logs.sh` may show an empty folder list because the folder name lacks `modulegaze`. Prefer Data → Start → V5 ModuleGaze, or automation harvest, for ModuleGaze.
 
 Usage
 

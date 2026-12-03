@@ -1,0 +1,264 @@
+{
+  "repository": "https://github.com/ComDevNet/cdn-auto",
+  "branch": "main",
+  "citationFormat": "[path:line](https://github.com/ComDevNet/cdn-auto/blob/main/path#Lline)",
+  "wikiRoot": "docs/wiki",
+  "note": "status 'written' means the file exists under docs/wiki at generation time; 'planned' means it does not yet.",
+  "items": [
+    {
+      "title": "Onboarding",
+      "name": "onboarding",
+      "prompt": "Audience-tailored entry points for cdn-auto. Each guide must cite real files and link into Getting Started and Deep Dive pages.",
+      "children": [
+        {
+          "title": "Onboarding Hub",
+          "name": "onboarding-hub",
+          "path": "onboarding/index.md",
+          "status": "written",
+          "prompt": "Landing page that routes contributors, staff engineers, executives and product managers to the right guide.",
+          "children": []
+        },
+        {
+          "title": "Contributor Guide",
+          "name": "contributor-guide",
+          "path": "onboarding/contributor-guide.md",
+          "status": "written",
+          "prompt": "For new contributors who know Python or JavaScript but not bash-on-Pi. Part I: bash (set -euo pipefail, source, flock, mv atomicity, systemd units) compared with Python. Part II: architecture and domain model (RACHEL, ModuleGaze, OC4D assessments, harvest/dispatch, queue). Part III: dev setup, running scripts/data/lib/test_queue_states.sh, test_resilience.sh, test_cleanup_routes.sh, scripts/data/process/processors/test_assessment.py and scripts/data/automation/test_time_window.py. Appendix: 40+ term glossary and key file reference (runner.sh, s3_helpers.sh, oc4d_assessment_helpers.sh, resilience_helpers.sh, install.sh, configure.sh, assessment.py).",
+          "children": []
+        },
+        {
+          "title": "Staff Engineer Guide",
+          "name": "staff-engineer-guide",
+          "path": "onboarding/staff-engineer-guide.md",
+          "status": "written",
+          "prompt": "Dense and opinionated. Core insight: directories as states and mv as the transition (scripts/data/lib/s3_helpers.sh prepare_queue_dirs, _queue_move_item) decoupling harvest from dispatch (scripts/data/automation/runner.sh run_harvest and run_dispatch). Pseudocode in another language, system architecture diagram, ER diagram of queue entities and sidecars (.cdnrun, .oc4dkey, .s3receipt), design tradeoffs, decision log, hardcoded /home/pi paths, where-to-go-deep reading order.",
+          "children": []
+        },
+        {
+          "title": "Executive Guide",
+          "name": "executive-guide",
+          "path": "onboarding/executive-guide.md",
+          "status": "written",
+          "prompt": "No code snippets. Capability map, risk assessment (field power and connectivity loss, disk and memory pressure, hardcoded paths, cloud ingest scope per docs/DEVELOPER-WIKI.md section 14), technology investment thesis, cost and scaling model, dependency map, recommendations.",
+          "children": []
+        },
+        {
+          "title": "Product Manager Guide",
+          "name": "product-manager-guide",
+          "path": "onboarding/product-manager-guide.md",
+          "status": "written",
+          "prompt": "Zero engineering jargon. User journey maps, feature capability map, known limitations, data and privacy overview, configuration options in plain language, FAQ.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "title": "Getting Started",
+      "name": "getting-started",
+      "prompt": "Orientation for operators and developers: what cdn-auto is, how to install it, and a quick reference.",
+      "children": [
+        {
+          "title": "CDN Auto Overview",
+          "name": "overview",
+          "path": "01-getting-started/overview.md",
+          "status": "written",
+          "prompt": "What cdn-auto is and owns, harvester versus dispatcher, where to read next. Cite README.md, docs/DEVELOPER-WIKI.md sections 1.1-1.4, scripts/data/automation/runner.sh.",
+          "children": []
+        },
+        {
+          "title": "Local Setup",
+          "name": "local-setup",
+          "path": "01-getting-started/local-setup.md",
+          "status": "written",
+          "prompt": "Production Pi install path (install.sh, automation install.sh, configure.sh) and laptop smoke tests. Windows is not a production target.",
+          "children": []
+        },
+        {
+          "title": "Quick Reference",
+          "name": "quick-reference",
+          "path": "01-getting-started/quick-reference.md",
+          "status": "written",
+          "prompt": "Cheat sheet of menus, commands, paths, units, markers and tuning knobs.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "title": "Deep Dive",
+      "name": "deep-dive",
+      "prompt": "Detailed subsystem documentation derived from code. Every page traces actual code paths, cites file:line, includes at least three Mermaid diagrams of two or more types, and ends with Related Pages.",
+      "children": [
+        {
+          "title": "Architecture",
+          "name": "architecture",
+          "prompt": "How the system is put together: runtime components, the harvest/dispatch split, the durable queue, and the repository layout.",
+          "children": [
+            {
+              "title": "System Overview",
+              "name": "system-overview",
+              "path": "02-architecture/system-overview.md",
+              "status": "written",
+              "prompt": "Layered architecture, three data streams, runtime lifecycle across systemd timers, runner.sh, queue and S3, entry points, design principles. Cite runner.sh, install.sh, s3_helpers.sh, oc4d_assessment_helpers.sh, resilience_helpers.sh, main.sh.",
+              "children": []
+            },
+            {
+              "title": "Harvest and Dispatch",
+              "name": "harvest-dispatch",
+              "path": "02-architecture/harvest-dispatch.md",
+              "status": "written",
+              "prompt": "run_harvest and run_dispatch gate by gate: storage gate, memory tiers, per-stream stages, upload window, has_internet, flock behaviour, timers and markers.",
+              "children": []
+            },
+            {
+              "title": "Queue Protocol",
+              "name": "queue-protocol",
+              "path": "02-architecture/queue-protocol.md",
+              "status": "written",
+              "prompt": "On-disk queue layout, state machine, sidecars (.cdnrun, .oc4dkey, .s3receipt), dedup, crash recovery, flush paths, retention and verified cleanup.",
+              "children": []
+            },
+            {
+              "title": "Repository Structure",
+              "name": "repository-structure",
+              "path": "02-architecture/repository-structure.md",
+              "status": "written",
+              "prompt": "Annotated directory map, scripts tree, shell library sourcing graph, runtime 00_DATA layout, bootstrap sequence.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Data Pipeline",
+          "name": "data-pipeline",
+          "prompt": "How raw logs and assessments become CSVs and reach S3.",
+          "children": [
+            {
+              "title": "Collection and Processing",
+              "name": "collection-and-processing",
+              "path": "03-data-pipeline/collection-and-processing.md",
+              "status": "written",
+              "prompt": "Raw log collection per SERVER_VERSION, the six usage-log processors, summary and per-file CSV shapes, time-window filtering.",
+              "children": []
+            },
+            {
+              "title": "OC4D Assessments",
+              "name": "assessments",
+              "path": "03-data-pipeline/assessments.md",
+              "status": "written",
+              "prompt": "assessment.py data sources, identity resolution, marking schemes, manifest.json, queueing and idempotency.",
+              "children": []
+            },
+            {
+              "title": "Upload and S3",
+              "name": "upload-and-s3",
+              "path": "03-data-pipeline/upload-and-s3.md",
+              "status": "written",
+              "prompt": "Manual upload scripts, dispatcher and flush path, S3 key contracts per stream, verified local cleanup, what the cloud ingests.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Configuration",
+          "name": "configuration",
+          "prompt": "Configurable behaviour of the automation.",
+          "children": [
+            {
+              "title": "Configuration Reference",
+              "name": "automation-conf",
+              "path": "04-configuration/automation-conf.md",
+              "status": "written",
+              "prompt": "automation.conf keys, defaults in runner.sh, configure.sh prompts, env overrides.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Integrations",
+          "name": "integrations",
+          "prompt": "External systems cdn-auto talks to.",
+          "children": [
+            {
+              "title": "External Systems",
+              "name": "external-systems",
+              "path": "05-integrations/external-systems.md",
+              "status": "written",
+              "prompt": "S3, Postgres, oc4d-server, ModuleGaze, ZeroTier.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Operations",
+          "name": "operations",
+          "prompt": "Running, monitoring and repairing a deployed device.",
+          "children": [
+            {
+              "title": "Operations Runbooks",
+              "name": "runbooks",
+              "path": "06-operations/runbooks.md",
+              "status": "written",
+              "prompt": "Install, configure, near-realtime migration, queue flush, storage blowup repair, service recovery, S3 backfill.",
+              "children": []
+            },
+            {
+              "title": "Systemd and Scheduling",
+              "name": "systemd-and-scheduling",
+              "path": "06-operations/systemd-and-scheduling.md",
+              "status": "written",
+              "prompt": "Timers, services, wrappers, locks, resource limits and window logic.",
+              "children": []
+            },
+            {
+              "title": "Database Backup and Restore",
+              "name": "database-backup",
+              "path": "06-operations/database-backup.md",
+              "status": "written",
+              "prompt": "Local OC4D Postgres backup and restore, 6-hour timer, rotation, pre-restore snapshots.",
+              "children": []
+            },
+            {
+              "title": "Troubleshooting",
+              "name": "troubleshooting",
+              "path": "06-operations/troubleshooting.md",
+              "status": "written",
+              "prompt": "Symptom-to-fix guide keyed to the log lines the scripts emit.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Quality, Security and Decisions",
+          "name": "quality-security-decisions",
+          "prompt": "Testing, security notes and architecture decision records.",
+          "children": [
+            {
+              "title": "Testing Guide",
+              "name": "testing-guide",
+              "path": "07-testing/testing-guide.md",
+              "status": "written",
+              "prompt": "Automated test suites, what each proves, how to run them, remaining gaps.",
+              "children": []
+            },
+            {
+              "title": "Security",
+              "name": "security",
+              "path": "08-security/security.md",
+              "status": "written",
+              "prompt": "Credentials, device trust and supply-chain notes.",
+              "children": []
+            },
+            {
+              "title": "Architecture Decision Records",
+              "name": "adrs",
+              "path": "09-decisions/adrs.md",
+              "status": "written",
+              "prompt": "Evidenced and inferred decisions for CDN Auto.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

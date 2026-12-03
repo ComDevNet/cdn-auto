@@ -33,7 +33,8 @@ sudo ./scripts/database/restore.sh --file /var/backups/oc4d/database/oc4d-backup
 
 - Backups use `pg_dump` inside the Docker container, gzipped on the host.
 - Restore creates a `pre-restore-*.sql.gz` snapshot first, then applies `--clean` dump content.
+- **`pre-restore-*.sql.gz` is not listed by `--list` / the interactive picker and is not rotated** by `rotate_backups` (those only match `oc4d-backup-*.sql.gz`). Snapshots accumulate under the backup dir until removed manually — restore a specific one with `--file`.
 - Restore may stop `OC4D_WEB_SERVICE` while applying; confirm before running on a live site.
 - Directory permissions are set via `scripts/lib/permissions.sh` (`ensure_oc4d_backup_dirs`).
 
-See also: [docs/DEVELOPER-WIKI.md](../../docs/DEVELOPER-WIKI.md) §8.
+See also: [Database backup wiki](../../docs/wiki/06-operations/database-backup.md) and the single-file reference [DEVELOPER-WIKI.md §15](../../docs/DEVELOPER-WIKI.md#15-database-backup-and-restore).

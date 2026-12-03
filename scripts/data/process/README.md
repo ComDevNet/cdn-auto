@@ -26,9 +26,9 @@ CSV schemas
 - v5/logv2.py: columns = [IP Address, Access Date, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used]
 - v5/castle.py: columns = [IP Address, Access Date, Access Time, Module Viewed, Location Viewed, Status Code, Data Saved (GB), Device Used, Browser Used]
 - v3/dhub.py: columns = [IP Address, Access Date, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used]
-- v6/log-v6.py: columns = [IP Address, Access Date, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used]
+- v6/log-v6.py: columns = [IP Address, Access Date, Access Time, User, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used]
 - ModuleGaze/modulegaze.py: columns = [User, Access Time, IP Address, Access Date, Module Viewed, Duration Seconds]
-- OC4D assessments: first column `Timestamp`, then question prompts (or generic answer columns); S3 key `{parentOrg}/Assessments/{studentId}/{assessmentId}/{base}__{isoTs}.csv`. Marking schemes upload separately under `MarkingSchemes/`. See [docs/DEVELOPER-WIKI.md](../../../docs/DEVELOPER-WIKI.md) §7.
+- OC4D assessments: first column `Timestamp`, then question prompts (or generic answer columns); S3 key `{parentOrg}/Assessments/{studentId}/{assessmentId}/{base}__{isoTs}.csv`. Marking schemes upload separately under `MarkingSchemes/`. See [Assessments wiki](../../../docs/wiki/03-data-pipeline/assessments.md) and [DEVELOPER-WIKI.md §10–11](../../../docs/DEVELOPER-WIKI.md#10-oc4d-assessment-pipeline-detailed).
 
 Notes & edge cases
 

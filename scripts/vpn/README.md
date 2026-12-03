@@ -1,12 +1,14 @@
 # VPN
 
-Manage VPN connectivity.
+Manage **ZeroTier** connectivity on the Pi (installed by root `install.sh`).
 
-- [connect.sh](./connect.sh) — connect to VPN
-- [disconnect.sh](./disconnect.sh) — disconnect
-- [status.sh](./status.sh) — check VPN status
+- [connect.sh](./connect.sh) — join / connect ZeroTier network
+- [disconnect.sh](./disconnect.sh) — leave / disconnect
+- [status.sh](./status.sh) — ZeroTier status
+
+See also: [docs/wiki/05-integrations/external-systems.md](../../docs/wiki/05-integrations/external-systems.md) and [docs/README.md](../../docs/README.md).
 
 Inner workings
 
-- Scripts wrap the VPN CLI (e.g., openvpn/wg) and expose minimal connect/disconnect/status commands
-- Check logs via journalctl if connections fail; network readiness affects success
+- Scripts wrap `zerotier-cli` (not OpenVPN/WireGuard)
+- Check `zerotier-cli status` / journalctl if connections fail; uplink readiness affects later S3 dispatch

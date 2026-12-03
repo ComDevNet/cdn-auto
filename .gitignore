@@ -2,3 +2,8 @@
 /config/automation.conf
 /config/oc4d/student-map.csv
 /config/oc4d/assessment-map.csv
+/config/oc4d/database.url
+/config/oc4d/.database.url
+/config/oc4d/api-credentials
+/docs/codebase/.codebase-scan.txt
+/v.mjs

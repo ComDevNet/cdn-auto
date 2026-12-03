@@ -2,7 +2,7 @@
 
 Menus and scripts for collecting, processing, uploading, and automating analytics on CDN server logs.
 
-Canonical reference: [docs/DEVELOPER-WIKI.md](../../docs/DEVELOPER-WIKI.md).
+Canonical references: [docs hub](../../docs/README.md) · [wiki data pipeline](../../docs/wiki/03-data-pipeline/collection-and-processing.md) · [single-file wiki](../../docs/DEVELOPER-WIKI.md).
 
 ## Submodules
 
@@ -35,7 +35,7 @@ Canonical reference: [docs/DEVELOPER-WIKI.md](../../docs/DEVELOPER-WIKI.md).
 - Usage `summary.csv` columns (vary by processor) include at least:
   - IP Address, Access Date, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used
   - Castle also includes Access Time and Location Viewed
-  - `dhub.py` / `log-v6.py` share the `logv2.py` schema with extended module path extraction
+  - `dhub.py` shares the `logv2.py` 7-column schema with extended module path extraction; `log-v6.py` adds Access Time + User (9 columns) with similar path extraction
 
 ## Queue layout
 

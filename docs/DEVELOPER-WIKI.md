@@ -1,6 +1,8 @@
 # CDN Auto — Developer Wiki (Complete Reference)
 
-Definitive technical documentation for the `cdn-auto` repository. Prefer this file over older handoff notes when they disagree.
+> **Documentation map (2026-03):** Prefer the structured wiki hub at **[docs/README.md](./README.md)** and **[docs/wiki/](./wiki/)** for navigation, onboarding, and Mermaid deep-dives. Prefer **[docs/codebase/](./codebase/)** for stack/structure/concerns snapshots from Acquire Codebase Knowledge.
+>
+> This file remains a **single-file complete reference** (useful offline / grep). When this file and `docs/wiki/` disagree, trust **source code** first, then update both. Prefer this file over older handoff notes when they disagree.
 
 | | |
 |--|--|
@@ -11,7 +13,7 @@ Definitive technical documentation for the `cdn-auto` repository. Prefer this fi
 | **Related repos** | `oc4d-server` (Pi app + Postgres `oc4d_db`), `oc4d` (cloud ingest + dashboard) |
 | **Historical E2E notes** | [OC4D-ASSESSMENT-INTEGRATION-TEST-HANDOFF.md](./OC4D-ASSESSMENT-INTEGRATION-TEST-HANDOFF.md) (partially superseded — see delta banner there) |
 
-**Doc ownership rule:** any PR that changes queue layout, S3 keys, assessment SQL/CSV shape, consumed API fields, schedule semantics, or systemd installers must update this wiki in the same change.
+**Doc ownership rule:** any PR that changes queue layout, S3 keys, assessment SQL/CSV shape, consumed API fields, schedule semantics, or systemd installers must update **`docs/wiki/`** (and this file if the single-file reference still covers that topic) in the same change.
 
 ---
 
@@ -55,7 +57,7 @@ CDN Auto is the **edge glue** that runs on CDN/Rachel field servers. It:
 7. Uploads to AWS S3 only when online and inside a configured upload window  
 8. Optionally backs up the local OC4D Docker Postgres on a timer  
 
-It does **not** POST analytics to `oc4d-server`. Local `http://127.0.0.1:3000` is only used as an assessment-results **fallback**. Cloud usage dashboards are fed by S3 → Lambda → DynamoDB for **RACHEL / Kolibri** keys only (verified in the `oc4d` repo — see [§14](#14-cloud-ingest-verified-against-oc4d)). Assessment / ModuleGaze / MarkingSchemes uploads land in S3 but are **not** ingested by that Lambda today.
+It does **not** POST analytics to `oc4d-server`. Local `http://127.0.0.1:3000` is only used as an assessment-results **fallback**. Cloud ingest is S3 → `csv-report-generator-triggered` Lambda (sibling `oc4d` repo): **RACHEL / Kolibri / ModuleGaze** usage paths, plus **Assessments / MarkingSchemes** handlers when keys land on the watched bucket — see [§14](#14-cloud-ingest-verified-against-oc4d).
 
 ### 1.2 Ecosystem diagram
 
@@ -76,12 +78,12 @@ It does **not** POST analytics to `oc4d-server`. Local `http://127.0.0.1:3000` i
 │  S3_BUCKET (usage) and/or OC4D_BUCKET (default              │
 │             oc4d-raw-reports)                               │
 │                                                             │
-│  …/RACHEL/*.csv  ──OBJECT_CREATED──► csv-report-generator   │
-│       triggered Lambda ──► DynamoDB oc4d-reports-table      │
-│       ──► GET /dashboard/{org} (usage UI)                   │
+│  …/RACHEL|Kolibri|ModuleGaze/*.csv ──OBJECT_CREATED──►      │
+│       csv-report-generator-triggered → DynamoDB usage paths │
 │                                                             │
-│  …/ModuleGaze|Assessments|MarkingSchemes/*  → stored in S3  │
-│       (trigger may fire; handler currently SKIPS)           │
+│  …/Assessments|MarkingSchemes/* ──OBJECT_CREATED──►         │
+│       same Lambda (ingestStudentAssessmentCsv /             │
+│       ingestMarkingSchemeObject → student-files / meta)     │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -304,7 +306,7 @@ Configure loads existing conf if present, prompts, writes atomically (`*.tmp` �
 | `SCHEDULE_TYPE` | `daily` | See [§6](#6-schedule-and-time-windows) |
 | `RUN_INTERVAL` | `86400` | Seconds for filter stamp / custom / near-realtime interval |
 | `HARVEST_INTERVAL` | `3600` | Harvester `OnUnitActiveSec`; near-realtime = `RUN_INTERVAL` |
-| `UPLOAD_WINDOW` | derived | `always` or `HH:MM-HH:MM` (overnight OK). Empty → daily `00:00-01:00`, near_realtime `always`, else `always` |
+| `UPLOAD_WINDOW` | derived | `always` or `HH:MM-HH:MM` (overnight OK). Empty → daily `00:00-01:00`, near_realtime `always`, else `always`. **Invalid strings are logged and treated as always open.** |
 | `MODULEGAZE_ENABLED` | `1` | |
 | `MODULEGAZE_API_BASE_URL` | `http://127.0.0.1:3002` | |
 | `MODULEGAZE_MODULE_MAP_FILE` | `$PROJECT_ROOT/config/oc4d/module-map.csv` | |
@@ -344,10 +346,11 @@ Also see [config/README.md](../config/README.md).
 | `OC4D_API_CREDENTIALS_FILE` | `""` | `KEY=value` file |
 | `OC4D_STAGING_KEEP` | `2` | Staging dirs to retain |
 | `OC4D_API_MAX_RESULTS` | `100000` | DB fetch safety cap |
-| `OC4D_API_TAKE` | `2000` | API page size / DB page size base |
-| `OC4D_API_START_DATE` | `2020-01-01` | Lower bound for results |
+| `OC4D_API_TAKE` | `2000` | API page size / DB page size base — **not forwarded** by `runner.sh` from conf (export in the process env if needed) |
+| `OC4D_API_START_DATE` | `2020-01-01` | Lower bound for results — **not forwarded** by `runner.sh` from conf |
+| `OC4D_MARKING_SCHEMES_ENABLED` | (processor default on) | Disable with `0` in the **process env** — **not forwarded** by `runner.sh` from conf |
 | `OC4D_SCHEME_DELIVERY_VERSION` | `2` | Line 3 of scheme `.oc4dkey`; bump to re-deliver schemes |
-| `QUEUE_COMPLETED_RETENTION_DAYS` | `7` | Purge `completed/` older than N days |
+| `QUEUE_COMPLETED_RETENTION_DAYS` | `7` | Declared in `s3_helpers.sh` but **not used** — `purge_completed_queue` is a no-op; removal is via S3-verified cleanup timer |
 | `FORCE_UPLOAD` | `0` | `1` in `flush_queue.sh` bypasses window |
 | `CDN_AUTO_PROCESSED_ROOT` | set by runner | Used to cleanup processed folders after RACHEL/ModuleGaze upload |
 | `PROJECT_ROOT` | auto from `assessment.py` | Influences DB URL file search roots |
@@ -383,6 +386,8 @@ Also see [config/README.md](../config/README.md).
 | Server v5 Castle | `v2` + `PYTHON_SCRIPT=cape_coast_d` | `castle.py` |
 | D-Hub | `v3` | `dhub.py` |
 | Server v6 | `v6` | `log-v6.py` |
+
+**Do not confuse with Data → Start / Process menu ordinals** (`scripts/data/all.sh`, `process/logs.sh`): UI **V3 = Server v6**, UI **V4 = D-Hub**, UI **V5 = ModuleGaze**. Those numbers are menu positions, not `SERVER_VERSION` values.
 
 If non-Castle is selected while `SCHEDULE_TYPE=hourly`, configure downgrades to `daily`.
 
@@ -522,18 +527,19 @@ pending → uploading → completed
 |-------|---------|--------|
 | RACHEL / ModuleGaze | `{csv}.cdnrun` | Single line: processed run folder name (for cleanup after upload) |
 | OC4DAssessments | `{file}.oc4dkey` | Line 1: S3 key<br>Line 2: optional `result_id`<br>Line 3: optional `OC4D_SCHEME_DELIVERY_VERSION` (marking schemes) |
+| OC4DAssessments (`completed/`) | `{file}.s3receipt` | Written by verified cleanup **before** deleting a confirmed cloud copy: sha256, S3 key, scheme version, bucket — so later `queue_oc4d_one` can still dedup after the payload is gone |
 
-For schemes, if line 2 is empty but line 3 is needed, helpers write a blank line 2 then the version.
+For schemes, if line 2 is empty but line 3 is needed, helpers write a blank line 2 then the version. `_queue_move_item` moves `.cdnrun` / `.oc4dkey` with the payload; `.s3receipt` is created later by cleanup and is not part of that move list. Canonical detail: [queue-protocol](./wiki/02-architecture/queue-protocol.md).
 
 ### 8.4 Dedup rules
 
 **RACHEL / ModuleGaze (`queue_one`):** skip if same basename already in `completed/` or `uploading/`; replace pending twin; clear failed twin.
 
-**OC4D (`queue_oc4d_one`):** skip if identical payload + same S3 key (+ same scheme version when applicable) already in `uploading/` or `completed/` or `pending/`. Changed scheme content replaces completed copy. Pending sidecar `result_id` can be refreshed without re-copying payload.
+**OC4D (`queue_oc4d_one`):** skip if identical payload + same S3 key (+ same scheme version when applicable) already in `uploading/` or `completed/` or `pending/`, **or** if a matching `.s3receipt` in `completed/` still proves the same delivery. Changed scheme content replaces completed copy. Pending sidecar `result_id` can be refreshed without re-copying payload.
 
 ### 8.5 Retention
 
-`purge_completed_queue` is a no-op during flush; local `completed/` payloads are removed only by the independent S3-verified cleanup timer after a byte-identical cloud copy is confirmed. Age alone never deletes queue payloads.
+`purge_completed_queue` is a no-op during flush; local `completed/` payloads are removed only by the independent S3-verified cleanup timer after a byte-identical cloud copy is confirmed (OC4D items leave a `.s3receipt` first). Age alone never deletes queue payloads.
 
 ### 8.6 Markers
 
@@ -814,7 +820,8 @@ Subject JSON fields: `subjectName`, `moduleName`, `assessmentName`, `source` (`p
 
 | Processor | Columns |
 |-----------|---------|
-| `log.py`, `logv2.py`, `dhub.py`, `log-v6.py` | IP Address, Access Date, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used |
+| `log.py`, `logv2.py`, `dhub.py` | IP Address, Access Date, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used |
+| `log-v6.py` | IP Address, Access Date, **Access Time**, **User**, Module Viewed, Status Code, Data Saved (GB), Device Used, Browser Used (9 columns) |
 | `castle.py` | + Access Time, Location Viewed |
 | `modulegaze.py` | User, Access Time, IP Address, Access Date, Module Viewed, Duration Seconds |
 
@@ -962,58 +969,57 @@ CSV columns match student-map. JSON accepted via `students_from_payload` (email/
 
 ## 14. Cloud ingest (verified against `oc4d`)
 
-Verified against sibling checkout `../oc4d` (`workspaces/infra`). This section documents **what the cloud repo actually does today**, not what cdn-auto uploads.
+Re-verified **2026-03-03** against sibling checkout `../oc4d` (`workspaces/infra/lib/lambda/csv-report-generator-triggered.ts`). This section documents **what the cloud repo does today**, not what cdn-auto alone can guarantee.
 
-### 14.1 Implemented path (RACHEL / Kolibri usage)
+### 14.1 Triggered Lambda paths
 
 ```text
-cdn-auto ──s3 cp──► s3://oc4d-raw-reports/{orgOrPrefix}/RACHEL|Kolibri/….csv
+cdn-auto ──s3 cp──► s3://oc4d-raw-reports/{org}/…
                               │
-                              │ s3:ObjectCreated (all creates on that bucket)
+                              │ s3:ObjectCreated
                               ▼
               oc4d-csv-report-generator-triggered-lambda
               workspaces/infra/lib/lambda/csv-report-generator-triggered.ts
                               │
-                              │ UpdateItem (daily aggregates)
-                              ▼
-                        DynamoDB oc4d-reports-table
-                              │
-                              │ GET /dashboard/{org}
-                              ▼
-              oc4d-dashboard-lambda → website usage dashboard
+          ┌───────────────────┼──────────────────────┐
+          ▼                   ▼                      ▼
+   RACHEL|Kolibri|ModuleGaze  Assessments/         MarkingSchemes/
+   → DynamoDB usage aggregates → student-files /   → scheme + subject
+                                 OC4DAssessments meta  meta ingest
 ```
 
 | Piece | Location / name |
 |-------|-----------------|
 | Bucket | `oc4d-raw-reports` (`workspaces/infra/lib/oc4d-stack.ts`) |
-| Trigger | `s3.EventType.OBJECT_CREATED` on that bucket only |
+| Trigger | `s3.EventType.OBJECT_CREATED` on that bucket |
 | Lambda | `oc4d-csv-report-generator-triggered-lambda` |
-| Table | `oc4d-reports-table` (PK `orgName`, SK `date`) |
+| Usage table | `oc4d-reports-table` (RACHEL / Kolibri / ModuleGaze day maps) |
+| Assessment handlers | `ingestStudentAssessmentCsv`, `ingestMarkingSchemeObject` (4+ path segments) |
 | Manual reprocess | API `POST /reports` → `csv-report-generator-requested.ts` |
-| Supported 2nd key segment | `RACHEL`, `Kolibri` (`ReportTypeEnum` in `internal-utils-layer/nodejs/types.ts`) |
+| `ReportTypeEnum` | Includes `RACHEL`, `Kolibri`, `ModuleGaze`, … (`internal-utils-layer/nodejs/types.ts`) |
 
-Key parsing expects roughly `{segment0}/{segment1}/{filename}.csv`. Unknown `segment1` values log `"Unknown report type, skipping"` and return skip (HTTP 200) **without** DynamoDB writes.
+Routing (handler): if `parts[1]` is `MarkingSchemes` or `Assessments` (case-insensitive) with ≥4 segments → dedicated ingest; else normalize report type for flat `{org}/{ReportType}/file.csv` usage streams. Unknown types still skip with HTTP 200.
 
 ### 14.2 What cdn-auto uploads vs what cloud ingests
 
 | cdn-auto stream | Typical bucket | 2nd path segment | Cloud Lambda today |
 |-----------------|----------------|------------------|--------------------|
-| RACHEL | `S3_BUCKET` (must be `oc4d-raw-reports` for this Lambda) | `RACHEL` | **Ingested** → `oc4d-reports-table` → usage dashboard |
-| Kolibri | n/a in cdn-auto (out of scope) | `Kolibri` | Ingested if uploaded by something else |
-| ModuleGaze | `S3_BUCKET` | `ModuleGaze` | **Skipped** (unknown type) |
-| Assessment results | `OC4D_BUCKET` (default `oc4d-raw-reports`) | `Assessments` | **Skipped** (unknown type) |
-| Marking schemes / subject JSON | `OC4D_BUCKET` | `MarkingSchemes` | **Skipped** (unknown type) |
+| RACHEL | `S3_BUCKET` (must be watched bucket, usually `oc4d-raw-reports`) | `RACHEL` | **Ingested** → usage aggregates / dashboard |
+| Kolibri | n/a in cdn-auto (out of scope) | `Kolibri` | Ingested if uploaded elsewhere |
+| ModuleGaze | `S3_BUCKET` | `ModuleGaze` | **Ingested** → per-day ModuleGaze maps (file must carry full day→now for NR) |
+| Assessment results | `OC4D_BUCKET` (default `oc4d-raw-reports`) | `Assessments` | **Ingested** when key shape is `{org}/Assessments/{studentId}/{assessmentId}/….csv` |
+| Marking schemes / subject JSON | `OC4D_BUCKET` | `MarkingSchemes` | **Ingested** (`pi-sync-marking-scheme.csv` / `pi-sync-subject.json`) |
 
 Implications:
 
-- Setting `S3_BUCKET=s3://oc4d-raw-reports` is required for **RACHEL** usage metrics to hit the dashboard Lambda.  
-- Putting assessments on `oc4d-raw-reports` still stores the objects (and may invoke the Lambda), but **does not** write assessment grades / `raw-assessment` rows in this `oc4d` checkout — no such handler or table exists here.  
-- There is **no** `pi-sync` / MarkingSchemes consumer and **no** `students.ts` lambda in the explored `oc4d` tree. Handoff docs that mention those are **forward-looking / cross-repo**, not current cloud code.  
-- `InternetUsage` appears in `ReportTypeEnum` but has a TODO / no dedicated triggered branch.
+- `S3_BUCKET` / `OC4D_BUCKET` must be the bucket the Lambda watches (typically `oc4d-raw-reports`) or objects sit unused.  
+- RACHEL/ModuleGaze keys need an **org first segment** (`S3_SUBFOLDER` = parent org). Empty prefix yields `RACHEL/file.csv` (only two segments) and is skipped.  
+- ModuleGaze near-realtime still uses today→now filters because cloud day maps are overwritten per CSV.  
+- Older handoff / wiki drafts that said Assessments/ModuleGaze/MarkingSchemes are **always skipped** are **outdated** relative to current `oc4d` code.
 
 ### 14.3 Accurate one-liner
 
-> For field **usage** CSVs: `oc4d-raw-reports` `OBJECT_CREATED` → `csv-report-generator-triggered` → `oc4d-reports-table` → `GET /dashboard/{org}` applies **only** when the key’s second segment is `RACHEL` or `Kolibri`. Assessment and ModuleGaze uploads are **cdn-auto producer contracts**; cloud ingest for them is **not implemented** in the current `oc4d` infra.
+> On `oc4d-raw-reports`, `OBJECT_CREATED` → `csv-report-generator-triggered` ingests **RACHEL / Kolibri / ModuleGaze** usage keys and **Assessments / MarkingSchemes** objects with the expected multi-segment keys. cdn-auto must upload into that watched bucket with org-prefixed keys.
 
 ---
 
@@ -1035,8 +1041,8 @@ Filename: `oc4d-backup-YYYY-MM-DD_HH-MM-SS.sql.gz`
 
 `restore.sh`:
 
-- `--list` · `--file PATH` · interactive whiptail/TTY menu  
-- Writes `pre-restore-*.sql.gz` first  
+- `--list` · `--file PATH` · interactive whiptail/TTY menu (`--list` / picker only show `oc4d-backup-*.sql.gz`)  
+- Writes `pre-restore-*.sql.gz` first (**not** rotated by `rotate_backups`; prune manually or restore via `--file`)  
 - May stop `OC4D_WEB_SERVICE` during apply  
 - Restores into target DB via `docker exec -i … psql`
 
@@ -1062,16 +1068,19 @@ Must run as root. Creates:
 | `/usr/local/bin/run_v5_log_harvester.sh` | flock + `runner.sh harvest` → automation.log |
 | `/usr/local/bin/run_v5_log_dispatcher.sh` | flock + `runner.sh dispatch` |
 | `/usr/local/bin/run_v5_log_processor.sh` | flock + `runner.sh all` |
-| `v5-log-harvester.service/.timer` | User `pi`; boot+2m; hourly active |
-| `v5-log-dispatcher.service/.timer` | After network-online; boot+5m; `OnCalendar=hourly` |
+| `v5-log-harvester.service/.timer` | User `pi`; boot+2m; default `OnUnitActiveSec=1h` (override via configure drop-in) |
+| `v5-log-dispatcher.service/.timer` | After network-online; install default boot+5m + `OnUnitInactiveSec=60s` (not `OnCalendar`) |
 | `/var/log/v5_log_processor/automation.log` | Owned by `pi` |
 
 Removes legacy `v5-log-processor` units on install. Wrappers also strip CRLF from `scripts/**/*.sh` before run.
 
 ### 16.3 Configure timer drop-ins
 
-- Harvester: `OnUnitActiveSec=${HARVEST_INTERVAL}`  
-- Dispatcher: if `UPLOAD_WINDOW=always` → `OnUnitActiveSec=${HARVEST_INTERVAL}` with staggered `OnBootSec=240` (120+120); else `OnBootSec=5min` + `OnCalendar=hourly`  
+Verified against `configure.sh` (code wins over older wiki drafts):
+
+- Harvester: clear `OnCalendar`; `OnUnitActiveSec=${HARVEST_INTERVAL}`; `Persistent=true`
+- Dispatcher: clear `OnCalendar` / `OnUnitActiveSec`; staggered `OnBootSec=240` (120+120); `OnUnitInactiveSec=60s`; `AccuracySec=5s`; `Persistent=true`
+- Dispatcher does **not** currently install `OnCalendar=hourly` — it retries ~60s after each inactive period so windowed uploads are still attempted frequently  
 
 ### 16.4 `migrate_near_realtime.sh`
 
@@ -1147,7 +1156,7 @@ sudo ./scripts/data/automation/migrate_near_realtime.sh
 ./scripts/data/automation/status.sh
 ```
 
-Expect: with uplink, **RACHEL** usage (when `S3_BUCKET` is `oc4d-raw-reports`) should refresh the usage dashboard within ~15–30 minutes. Assessment/ModuleGaze objects appear in S3 on the same cadence but are **not** processed by the current cloud CSV Lambda (see [§14](#14-cloud-ingest-verified-against-oc4d)).
+Expect: with uplink, **RACHEL** / **ModuleGaze** usage (when `S3_BUCKET` is the watched bucket, usually `oc4d-raw-reports`, with an org prefix) should refresh cloud usage paths within ~15–30 minutes. Assessment / MarkingSchemes objects on that bucket are processed by the same Lambda when key shapes match (see [§14](#14-cloud-ingest-verified-against-oc4d)).
 
 ### 17.4 Day-2 operations
 

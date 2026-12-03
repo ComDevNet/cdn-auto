@@ -1,13 +1,13 @@
-e# OC4D Assessment Pull Integration — Implementation & Test Handoff
+# OC4D Assessment Pull Integration — Implementation & Test Handoff
 
 > **Status (2026-10):** Historical implementation + E2E test handoff. Several sections below describe the **original API-only / hard-fail mapping / flat queue** design and are **superseded** by current code.
 >
-> **Use [DEVELOPER-WIKI.md](./DEVELOPER-WIKI.md) as the canonical source of truth** for:
+> **Use [docs/wiki/](./wiki/) + [DEVELOPER-WIKI.md](./DEVELOPER-WIKI.md) as the canonical sources of truth** for:
 > - DB-first assessment harvest (API fallback)
 > - Auto student/assessment mapping + `unassigned` fallback (**DB/API path only**; `OC4D_SOURCE_DIR` still hard-fails)
 > - Harvester/dispatcher queue (`pending`/`uploading`/`completed`)
 > - Multi-line `.oc4dkey` sidecars and marking-scheme uploads
-> - Cloud ingest reality: `oc4d` Lambda currently ingests **RACHEL/Kolibri** only; Assessments/MarkingSchemes are skipped (wiki §14)
+> - Cloud ingest reality: current `oc4d` Lambda ingests **RACHEL / Kolibri / ModuleGaze** plus **Assessments / MarkingSchemes** (wiki §14, re-verified 2026-03-03) — older sections below that say otherwise are superseded
 >
 > Keep this file for cross-repo identity notes, Pi test checklists, and smoke-test ideas. Prefer updating the wiki when contracts change.
 

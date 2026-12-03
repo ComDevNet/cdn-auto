@@ -21,7 +21,7 @@ Manual upload tools and helpers.
 
 ## Inner workings
 
-- `upload.sh` lists processed run folders under `00_DATA/00_PROCESSED` and uploads to `RACHEL/`
+- `upload.sh` lists processed run folders under `00_DATA/00_PROCESSED` and uploads to `RACHEL/` — **default bucket is hard-coded `s3://rachel-upload-test`** (not `automation.conf`); prefer Automation flush for conf-driven uploads
 - `modulegaze.sh` lists ModuleGaze processed folders and uploads to `ModuleGaze/`
 - Both make a working copy of `summary.csv`, filter by month, and create deterministic filenames
 - `process_csv.py` finds the Access Date column by header name (RACHEL + ModuleGaze schemas)
@@ -35,4 +35,4 @@ Manual upload tools and helpers.
 - AWS CLI errors: surfaced to the terminal; verify credentials/region
 - OC4D mapping/validation failures: recorded in staging `manifest.json` `failed[]` without aborting other streams
 
-Contracts: [docs/DEVELOPER-WIKI.md](../../../docs/DEVELOPER-WIKI.md).
+Contracts: [upload & S3 wiki](../../../docs/wiki/03-data-pipeline/upload-and-s3.md) · [docs hub](../../../docs/README.md) · [DEVELOPER-WIKI.md](../../../docs/DEVELOPER-WIKI.md).

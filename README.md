@@ -6,20 +6,54 @@
   <img src="./img/shot.png" alt="Screenshot" width="600">
 </p>
 
-## Where to read docs
+## What it is
+
+CDN Auto is the **edge glue** on field Raspberry Pi servers. It:
+
+- Collects access / ModuleGaze logs and processes them into CSV summaries
+- Harvests OC4D assessment results (local Postgres first, API fallback) plus marking schemes
+- Enqueues artifacts in a durable on-disk queue that survives power loss and offline periods
+- Uploads to AWS S3 only when online and inside a configured upload window
+- Optionally backs up the local OC4D Docker Postgres on a timer
+
+## Main features
+
+| Feature | Detail |
+|---------|--------|
+| Harvest / dispatch split | Separate systemd timers; harvest never requires network |
+| Durable upload queue | `pending` → `uploading` → `completed` per stage |
+| Near-realtime schedules | 15 / 30 / 60 minute cadence |
+| OC4D assessments | DB-first sync + S3 delivery |
+| Ops repair tooling | Storage blowup repair, service recover, S3 day backfill |
+| Database backups | `oc4d-db-backup.timer` (every 6 hours) |
+
+## Technology stack
+
+| Layer | Tech |
+|-------|------|
+| Orchestration | Bash + systemd |
+| Processors | Python 3 (`user-agents` for UA parsing) |
+| Storage / transport | On-disk queue, AWS CLI → S3 |
+| Local data | Docker Postgres (`oc4d_db`) |
+| VPN | ZeroTier |
+
+## Documentation
 
 | Doc | When to open it |
 |-----|-----------------|
-| **[docs/DEVELOPER-WIKI.md](docs/DEVELOPER-WIKI.md)** | **Complete technical reference** — architecture, every conf key, schedules, harvest/queue/dispatch, OC4D assessment internals, Postgres/CSV schemas, APIs, S3 keys, systemd, runbooks, troubleshooting |
+| **[docs/README.md](docs/README.md)** | **Documentation hub** — wiki, onboarding, codebase snapshots |
+| **[docs/wiki/](docs/wiki/index.md)** | Structured technical wiki (architecture, pipeline, ops, ADRs) |
+| **[docs/codebase/](docs/codebase/STACK.md)** | Acquire Codebase Knowledge snapshots |
+| [docs/DEVELOPER-WIKI.md](docs/DEVELOPER-WIKI.md) | Single-file complete reference (offline / grep) |
 | [config/README.md](config/README.md) | Every `automation.conf` key |
 | [scripts/data/automation/README.md](scripts/data/automation/README.md) | Day-to-day harvester / dispatcher ops |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
-This repo has **no** Dockerfiles, Terraform, or CI workflows. Schema ownership for OC4D Postgres lives in `oc4d-server`; the wiki documents what cdn-auto **reads and writes**.
+This repo has **no** Dockerfiles, Terraform, or CI workflows. Schema ownership for OC4D Postgres lives in `oc4d-server`; docs describe what cdn-auto **reads and writes**.
 
 ---
 
-## Install on a Pi
+## Quick start (Pi)
 
 ```bash
 git clone https://github.com/ComDevNet/cdn-auto.git
@@ -36,7 +70,7 @@ sudo ./scripts/data/automation/migrate_near_realtime.sh   # 15‑minute cadence
 sudo ./scripts/database/install.sh                        # needs Docker oc4d_db
 ```
 
-Full steps + troubleshooting: [Wiki §2 Runbooks](docs/DEVELOPER-WIKI.md#2-runbooks).
+Full steps + troubleshooting: [Runbooks](docs/wiki/06-operations/runbooks.md) · [DEVELOPER-WIKI runbooks](docs/DEVELOPER-WIKI.md#17-runbooks).
 
 ## Use it
 
@@ -66,10 +100,10 @@ Harvester (offline OK)                     Dispatcher (needs uplink + window)
 | Upload | Goes to |
 |--------|---------|
 | RACHEL / ModuleGaze CSVs | `S3_BUCKET` |
-| Assessment results + marking schemes | `OC4D_BUCKET` (default `oc4d-raw-reports`) — stored in S3; cloud CSV Lambda does **not** ingest these keys yet |
+| Assessment results + marking schemes | `OC4D_BUCKET` (default `oc4d-raw-reports`) — ingested by cloud Lambda when keys match `{org}/Assessments/…` or `{org}/MarkingSchemes/…` |
 | Postgres dumps | `/var/backups/oc4d/database` |
 
-Usage dashboard ingest (in sibling `oc4d` repo) applies to **`…/RACHEL/`** (and Kolibri) on `oc4d-raw-reports` only. Kolibri is out of scope for cdn-auto. Details: [wiki §14](docs/DEVELOPER-WIKI.md#14-cloud-ingest-verified-against-oc4d).
+Sibling `oc4d` `csv-report-generator-triggered` ingests **RACHEL / ModuleGaze** (and Kolibri elsewhere) plus **Assessments / MarkingSchemes** on the watched bucket (usually `oc4d-raw-reports`). Kolibri is out of scope for cdn-auto. Keys need an org first segment. Details: [Upload and S3](docs/wiki/03-data-pipeline/upload-and-s3.md) · [wiki §14](docs/DEVELOPER-WIKI.md#14-cloud-ingest-verified-against-oc4d).
 
 ## More docs
 

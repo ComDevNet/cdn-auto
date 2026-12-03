@@ -6,7 +6,7 @@ Near-realtime: choose **Near-realtime every 15/30/60 min** in Configure. That se
 
 Streams: RACHEL usage, ModuleGaze, OC4D assessments. **Kolibri is out** (not produced by cdn-auto).
 
-Canonical contracts: [docs/DEVELOPER-WIKI.md](../../../docs/DEVELOPER-WIKI.md).
+Canonical contracts: [docs hub](../../../docs/README.md) · [harvest/dispatch](../../../docs/wiki/02-architecture/harvest-dispatch.md) · [single-file wiki](../../../docs/DEVELOPER-WIKI.md).
 
 ## Key features
 
@@ -66,7 +66,7 @@ sudo ./scripts/data/automation/migrate_near_realtime.sh
 
 Or: Install + Configure → Near-realtime 15/30/60 min.
 
-Then generate local activity. Within ~15–30 min (with uplink), **RACHEL** CSVs under `oc4d-raw-reports/…/RACHEL/` should refresh the OC4D **usage** dashboard (S3 → `csv-report-generator-triggered` → `oc4d-reports-table`). Assessment / ModuleGaze objects upload to S3 on the same cadence but are **not** ingested by that Lambda today — see [docs/DEVELOPER-WIKI.md §14](../../../docs/DEVELOPER-WIKI.md#14-cloud-ingest-verified-against-oc4d). Offline: pending accumulates; reconnect + dispatcher flush without manual steps.
+Then generate local activity. Within ~15–30 min (with uplink), **RACHEL** / **ModuleGaze** CSVs under `oc4d-raw-reports/{org}/…` should refresh cloud usage paths (S3 → `csv-report-generator-triggered`). Assessment / MarkingSchemes objects on the same watched bucket are ingested when keys match `{org}/Assessments/…` or `{org}/MarkingSchemes/…` — see [docs/DEVELOPER-WIKI.md §14](../../../docs/DEVELOPER-WIKI.md#14-cloud-ingest-verified-against-oc4d). Offline: pending accumulates; reconnect + dispatcher flush without manual steps.
 
 Local smoke: `./scripts/data/automation/validate_near_realtime.sh`
 
