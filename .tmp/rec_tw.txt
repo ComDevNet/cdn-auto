@@ -1,0 +1,5 @@
+Recorded 482 cases (411 threw) in C:\Users\llewe\Documents\00-CODES\cdn-auto\rust\time-window-rs\cases.jsonl
+  build_filename: 260
+  compute_window: 222
+Warning: 411 of 482 recorded cases threw: the generated inputs probably do not fit the function's parameters, so the recording mostly checks error paths. Add real inputs with --inputs, annotate the parameter types, or record the original's own tests with --from-tests.
+Coverage: the recorded cases ran 21 of the original's 120 lines (17%); never ran: scripts/data/automation/time_window.py: 25-32, 36-43, 47-56, 58-59, 64-71, 75-82, 86-87, 89-97, 99-100, 109-121, 123-125, 145-155, 157-158, 161-162, 164-165, 169-171, 173-178 (add inputs that reach them, e.g. `record --from-tests`)

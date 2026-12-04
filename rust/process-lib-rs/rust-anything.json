@@ -1,0 +1,195 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "scripts/data/process/lib/",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "process-lib-rs",
+  "exports": [
+    {
+      "name": "parse_castle_lines",
+      "file": "scripts/data/process/lib/castle_parse.py",
+      "line": 77,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_dhub_lines",
+      "file": "scripts/data/process/lib/dhub_parse.py",
+      "line": 71,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_access_log_lines",
+      "file": "scripts/data/process/lib/log_parse.py",
+      "line": 60,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_logv2_lines",
+      "file": "scripts/data/process/lib/logv2_parse.py",
+      "line": 51,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_logv6_lines",
+      "file": "scripts/data/process/lib/logv6_parse.py",
+      "line": 74,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_session_lines",
+      "file": "scripts/data/process/lib/modulegaze_parse.py",
+      "line": 80,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "module_index",
+          "ts_type": "dict | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "parse_castle_line",
+      "file": "scripts/data/process/lib/castle_parse.py",
+      "line": 28,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "parse_dhub_line",
+      "file": "scripts/data/process/lib/dhub_parse.py",
+      "line": 39,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "parse_access_log_line",
+      "file": "scripts/data/process/lib/log_parse.py",
+      "line": 18,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "parse_logv2_line",
+      "file": "scripts/data/process/lib/logv2_parse.py",
+      "line": 23,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "parse_logv6_line",
+      "file": "scripts/data/process/lib/logv6_parse.py",
+      "line": 39,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "normalize_lookup_key",
+      "file": "scripts/data/process/lib/modulegaze_parse.py",
+      "line": 11,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "parse_timestamp",
+      "file": "scripts/data/process/lib/modulegaze_parse.py",
+      "line": 15,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "normalize_ip",
+      "file": "scripts/data/process/lib/modulegaze_parse.py",
+      "line": 34,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "resolve_module_viewed",
+      "file": "scripts/data/process/lib/modulegaze_parse.py",
+      "line": 40,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "parse_session_line",
+      "file": "scripts/data/process/lib/modulegaze_parse.py",
+      "line": 52,
+      "reason": "leaf helper"
+    },
+    {
+      "name": "ua_os_browser",
+      "file": "scripts/data/process/lib/ua_family.py",
+      "line": 8,
+      "reason": "thin wrapper over user_agents"
+    }
+  ],
+  "allocator": "rusty_alloc"
+}

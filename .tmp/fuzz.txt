@@ -1,0 +1,2 @@
+Seed 42 (replay with --seed 42)
+278/278 fresh cases match (1 round)

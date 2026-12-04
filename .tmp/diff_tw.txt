@@ -1,0 +1,47 @@
+comparison: exact
+error messages not compared: 136 recorded errors checked by class only (`record --messages` compares the text too)
+74/157 cases match
+3 distinct differences in 83 cases:
+    68  fd2447a3  build_filename: throw $ (value)
+    10  564643da  build_filename: return vs throw (type)
+     5  c11c16a4  compute_window: throw $ (value)
+- compute_window("😀", {}, -1): expected {"error":"ValueError: Unsupported schedule type: 😀"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- compute_window("x", "x", 42): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: bad datetime 'x'"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: bad da…"
+- compute_window(".leading", "g", 9223372036854775807): expected {"error":"ValueError: Invalid isoformat string: 'g'"}, got {"error":"TypeError: bad datetime 'g'"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: bad da…"
+- compute_window("ΣΊΣΥΦΟΣ", {"a":{"b":"c"}}, 2147483647): expected {"error":"ValueError: Unsupported schedule type: ΣΊΣΥΦΟΣ"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- compute_window("é", {"a":"b"}, -2147483648): expected {"error":"ValueError: Unsupported schedule type: é"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("line1\nline2", "HELLO", "a:b:c", {"a":"b"}, {"$undefined":true}, 1): expected {"error":"ValueError: Unsupported schedule type: HELLO"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("é  padded  ", "tab\tseparated", "İstanbula.b.c", {"$undefined":true}, {"$object":"Window","attrs":{"start":0,"end":[],"file_stamp":"trailing.","label":"  padded  ΣΊΣΥΦΟΣ"}}, 0): expected {"ok":"é  padded  _trailing._İstanbula.b.c.csv"}, got {"error":"TypeError: expected datetime, got int"}
+  at return vs throw (type), expected return, got throw
+- build_filename("", ".leading", ":", [], {"$object":"Window","attrs":{"start":{},"end":{},"file_stamp":"éemoji 👍🏽 mix","label":"😀"}}, -100): expected {"ok":"_éemoji 👍🏽 mix_:.csv"}, got {"error":"TypeError: expected datetime, got dict"}
+  at return vs throw (type), expected return, got throw
+- build_filename("emoji 👍🏽 mix", "ns:key.path", "{name} has {count} items", {"a":{"b":"c"}}, {"$undefined":true}): expected {"error":"ValueError: Unsupported schedule type: ns:key.path"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename(" 👍🏽 mix", "{name} has {count} itemsemoji 👍🏽 mix", ":", {"$undefined":true}, {"$object":"Window","attrs":{"start":[],"end":0,"file_stamp":":","label":"key_name-1line1\nline2"}}, 42): expected {"ok":" 👍🏽 mix_:_:.csv"}, got {"error":"TypeError: expected datetime, got list"}
+  at return vs throw (type), expected return, got throw
+- build_filename("a:b:ca😀b😀c", "", "trailing.", {"a":"b"}, {"$undefined":true}, 1): expected {"error":"ValueError: Unsupported schedule type: "}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("tab\tseparatedΣΊΣΥΦΟΣ", "hello world", ".leadinga😀b😀c", {"$undefined":true}, {"$object":"Window","attrs":{"start":{"a":"b"},"end":0,"file_stamp":"hello world","label":"trailing."}}, -1): expected {"ok":"tab\tseparatedΣΊΣΥΦΟΣ_hello world_.leadinga😀b😀c.csv"}, got {"error":"TypeError: expected datetime, got dict"}
+  at return vs throw (type), expected return, got throw
+- build_filename("ns:key.path", "ns:key", "ab", {"$undefined":true}, {"$object":"Window","attrs":{"start":[],"end":"x","file_stamp":"  padded  ","label":"tab\tseparated"}}, {"$undefined":true}): expected {"ok":"ns:key.path_  padded  _ab.csv"}, got {"error":"TypeError: expected datetime, got list"}
+  at return vs throw (type), expected return, got throw
+- build_filename("tab\tseparated", "a.b.csrc/a/b.ts", "trailing.", {"a":"b"}, null, {"$undefined":true}): expected {"error":"ValueError: Unsupported schedule type: a.b.csrc/a/b.ts"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("key_name-1straße", "hello", "a:b:cns:key.path", {}, {"$undefined":true}, 0): expected {"error":"ValueError: Unsupported schedule type: hello"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("line1\nline2", "é", "src/a/b.ts", "x", {"$object":"Window","attrs":{"start":"x","end":[],"file_stamp":"  padded  ","label":"./x/**/*.json"}}, -1): expected {"ok":"line1\nline2_  padded  _src/a/b.ts.csv"}, got {"error":"TypeError: bad datetime 'x'"}
+  at return vs throw (type), expected return, got throw
+- build_filename("aünïcödé", "src/a/b.ts", "﻿bom", "x", {"$undefined":true}, 100): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: bad datetime 'x'"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: bad da…"
+- build_filename("line1\nline2", "ns:key.path", "  padded  ns:key.path", {"$undefined":true}, {"$object":"Window","attrs":{"start":[],"end":{"a":"b"},"file_stamp":"a:b:c","label":".leading"}}, 100): expected {"ok":"line1\nline2_a:b:c_  padded  ns:key.path.csv"}, got {"error":"TypeError: expected datetime, got list"}
+  at return vs throw (type), expected return, got throw
+- build_filename("﻿bomhello", "﻿bomh", "  padded  a😀b😀c", "x", {"$undefined":true}, 0): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: bad datetime 'x'"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: bad da…"
+- build_filename("  padded  ", "a.b.c", "emoji 👍🏽 mixİstanbul", {}, {"$undefined":true}, {"$undefined":true}): expected {"error":"ValueError: Unsupported schedule type: a.b.c"}, got {"error":"TypeError: expected datetime, got dict"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"

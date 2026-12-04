@@ -1,0 +1,1 @@
+error: C:\Users\llewe\Documents\00-CODES\cdn-auto\rust\time-window-rs\python\time_window_rs\_native.pyd is older than the crate's sources, so diff would test the previous port; run `rust-anything build 'C:\Users\llewe\Documents\00-CODES\cdn-auto\rust\time-window-rs'` first

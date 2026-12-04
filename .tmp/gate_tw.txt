@@ -1,0 +1,64 @@
+comparison: exact
+error messages not compared: 136 recorded errors checked by class only (`record --messages` compares the text too)
+pass  fmt         formatted
+FAIL  clippy      error[E0425]: cannot find value `parse_window_opt` in this scope
+                     --> src\port.rs:30:48
+                      |
+                   30 |     let stamp = match window.as_ref().and_then(parse_window_opt) {
+                      |                                                ^^^^^^^^^^^^^^^^ not found in this scope
+                      |
+                  note: similarly named function `parse_window` defined here
+                     --> src\port.rs:133:1
+                      |
+                  133 | fn parse_window(v: &Value) -> Result<Window, String> {
+                      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  help: a function with a similar name exists
+                      |
+                   30 -     let stamp = match window.as_ref().and_then(parse_window_opt) {
+                   30 +     let stamp = match window.as_ref().and_then(parse_window) {
+                  fix: cargo clippy --all-targets --manifest-path 'rust\time-window-rs/Cargo.toml' -- -D warnings, then fix each warning
+FAIL  cargo test      |                                                ^^^^^^^^^^^^^^^^ not found in this scope
+                      |
+                  note: similarly named function `parse_window` defined here
+                     --> src\port.rs:133:1
+                      |
+                  133 | fn parse_window(v: &Value) -> Result<Window, String> {
+                      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  help: a function with a similar name exists
+                      |
+                   30 -     let stamp = match window.as_ref().and_then(parse_window_opt) {
+                   30 +     let stamp = match window.as_ref().and_then(parse_window) {
+                      |
+                  For more information about this error, try `rustc --explain E0425`.
+                  error: could not compile `time-window-rs` (lib) due to 1 previous error
+                  error: could not compile `time-window-rs` (lib test) due to 1 previous error
+                  fix: cargo test --manifest-path 'rust\time-window-rs/Cargo.toml'
+pass  unsafe      no unsafe code
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        498 lines of Rust for 185 lines of Python (2.7x)
+pass  literals    1 recorded value written into the port that the original never spells out: "Near-realtime today→now (2026-09-14 0..." (src/port.rs:385); compute it unless the original takes it from a library (then mark the line `// recorded-literal: <reason>`)
+pass  runtime     no program started, no library loaded, no file included from outside the crate or from the recording
+pass  spawns      the port starts no other program
+pass  tests       1 test, 2 assertions; saved as the baseline once gate passes
+pass  error cases the original fails on purpose nowhere
+pass  panics      no unwrap, expect or panic where the original returns an error
+FAIL  build        30 |     let stamp = match window.as_ref().and_then(parse_window_opt) {
+                      |                                                ^^^^^^^^^^^^^^^^ not found in this scope
+                      |
+                  note: similarly named function `parse_window` defined here
+                     --> src\port.rs:133:1
+                      |
+                  133 | fn parse_window(v: &Value) -> Result<Window, String> {
+                      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  help: a function with a similar name exists
+                      |
+                   30 -     let stamp = match window.as_ref().and_then(parse_window_opt) {
+                   30 +     let stamp = match window.as_ref().and_then(parse_window) {
+                      |
+                  For more information about this error, try `rustc --explain E0425`.
+                  error: could not compile `time-window-rs` (lib) due to 1 previous error
+                  fix: fix the compile error above, then `rust-anything build 'rust\time-window-rs'`
+pass  recording   157 cases recorded, unchanged since `record` wrote it, from an original that has not changed; record generated 157 and dropped 0
+pass  coverage    the recorded cases ran 114 of the original's 152 lines (75%); never ran: scripts/data/automation/time_window.py: 22, 105, 135, 157-158, 160-166, 186-196, 198-199, 202-203, 205-206, 210-212, 214-219 (add inputs that reach them, e.g. `record --from-tests`)
+Gate failed.

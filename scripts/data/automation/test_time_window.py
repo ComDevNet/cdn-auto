@@ -40,6 +40,17 @@ def main() -> None:
     assert nxt.start == datetime(2026, 9, 14, 0, 0, 0)
     assert nxt.end == datetime(2026, 9, 14, 14, 30, 0)
 
+    yearly = compute_window("yearly", now=now)
+    assert yearly.file_stamp == "2025", yearly.file_stamp
+
+    custom = compute_window("custom", now=now, run_interval_seconds=900)
+    assert custom.file_stamp.startswith("custom_"), custom.file_stamp
+
+    from time_window import build_filename
+
+    name = build_filename("Castle", "hourly", "access", now=now)
+    assert name.startswith("Castle_") and name.endswith("_access.csv"), name
+
     print("PASS: near_realtime + legacy schedule windows")
 
 

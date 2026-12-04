@@ -1,0 +1,46 @@
+comparison: exact
+error messages not compared: 42 recorded errors checked by class only (`record --messages` compares the text too)
+168/223 cases match
+2 distinct differences in 55 cases:
+    51  fcf7f5d6  filter_rows_by_month: return $ (type)
+     4  9e099ee4  filter_rows_in_window: throw $ (value)
+- filter_rows_in_window([], ["日本語のテキスト"], "x", "x"): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: start and end must be datetime values"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: start …"
+- filter_rows_in_window([["line1\nline2","abc"],["a😀b😀c"],["hello"]], ["straßeHello World"], "x", []): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: start and end must be datetime values"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: start …"
+- filter_rows_in_window([[],["Hello World",""],["src/a/b.ts.leading"]], ["ab",":"], null, "x"): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: start and end must be datetime values"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: start …"
+- filter_rows_in_window([[],[".leading"],["a:b:c"]], ["ünïcödé","ünïcödé","  padded  "], "x", null): expected {"error":"ValueError: Invalid isoformat string: 'x'"}, got {"error":"TypeError: start and end must be datetime values"}
+  at throw $, char 0: expected "⟨V⟩alueError: Inval…", got "⟨T⟩ypeError: start …"
+- filter_rows_by_month([["hello world"],[]], [], 100): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([], ["a😀b😀c"], 2): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([[":"]], ["","a..b{name} has {count} items"], 100): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["İstanbul","😀","a"],[]], ["src/a/b.ts","Hello World"], 7): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([], ["src/a/b.ts"], 100): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([[]], ["  padded  ","a..b"], 2147483647): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([[".leading"]], [], 255): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["a:b:c"],["tab\tseparated","a:b:c","a.b.c"],["a.b.c"]], ["key_name-1","./x/**/*.json"], 100): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["a😀b😀c","a..b"],["İstanbul"],[]], ["日本語のテキストa"], 42): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["ünïcödé","trailing.","  padded  line1\nline2"]], ["emoji 👍🏽 mix"], 255): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["😀"],["aa","hello world","line1\nline2"]], ["trailing."], 9223372036854775807): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["😀","İstanbul"],["İstanbul"],[]], ["src/a/b.ts",".leading","./x/**/*.json:"], 2147483647): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["src/a/b.ts"],["a..b"],["ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣ"]], ["straße","日本語のテキスト","line1\nline2"], -2147483648): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([], ["tab\tseparatedabc","tab\tseparatedab"], 2): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([[],[]], ["ünïcödé"], 100): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array
+- filter_rows_by_month([["a.b.c"]], ["a","Hello World","a.b.c"], -1): expected {"ok":{"$tuple":[[],null]}}, got {"ok":[[],null]}
+  at return $ (type), expected object, got array

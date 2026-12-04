@@ -1,0 +1,11 @@
+{"fn": "build_filename", "args": ["Castle", "hourly", "access", {"$datetime": "2026-09-14T14:22:30"}]}
+{"fn": "compute_window", "args": ["daily", {"$datetime": "2026-09-14T14:22:30"}]}
+{"fn": "compute_window", "args": ["hourly", {"$datetime": "2026-09-14T14:22:30"}]}
+{"fn": "compute_window", "args": ["weekly", {"$datetime": "2026-09-14T14:22:30"}]}
+{"fn": "compute_window", "args": ["monthly", {"$datetime": "2026-09-14T14:22:30"}]}
+{"fn": "compute_window", "args": ["near_realtime", {"$datetime": "2026-09-14T14:22:30"}, 900]}
+{"fn": "compute_window", "args": ["near_realtime", {"$datetime": "2026-09-14T14:28:00"}, 900]}
+{"fn": "compute_window", "args": ["near_realtime", {"$datetime": "2026-09-14T14:30:00"}, 900]}
+{"fn": "compute_window", "args": ["yearly", {"$datetime": "2026-09-14T14:22:30"}]}
+{"fn": "compute_window", "args": ["custom", {"$datetime": "2026-09-14T14:22:30"}, 900]}
+{"fn": "compute_window", "args": ["hourly", {"$datetime": "2026-09-14T14:22:30"}, null]}

@@ -1,0 +1,140 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "scripts/data/automation/csv_filter_core.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "csv-filter-core-rs",
+  "exports": [
+    {
+      "name": "column_index",
+      "file": "scripts/data/automation/csv_filter_core.py",
+      "line": 8,
+      "params": [
+        {
+          "name": "header",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "column_name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "row_datetime",
+      "file": "scripts/data/automation/csv_filter_core.py",
+      "line": 16,
+      "params": [
+        {
+          "name": "row",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "date_index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "time_index",
+          "ts_type": "int | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "datetime | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filter_rows_in_window",
+      "file": "scripts/data/automation/csv_filter_core.py",
+      "line": 31,
+      "params": [
+        {
+          "name": "rows",
+          "ts_type": "string[][]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "header",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "start",
+          "ts_type": "datetime",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "end",
+          "ts_type": "datetime",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filter_rows_by_month",
+      "file": "scripts/data/automation/csv_filter_core.py",
+      "line": 47,
+      "params": [
+        {
+          "name": "rows",
+          "ts_type": "string[][]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "header",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "month",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "allocator": "rusty_alloc"
+}

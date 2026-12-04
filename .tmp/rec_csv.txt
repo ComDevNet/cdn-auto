@@ -1,0 +1,6 @@
+Recorded 846 cases (0 threw) in C:\Users\llewe\Documents\00-CODES\cdn-auto\rust\csv-filter-core-rs\cases.jsonl
+  column_index: 216
+  filter_rows_by_month: 209
+  filter_rows_in_window: 202
+  row_datetime: 219
+Coverage: the recorded cases ran 38 of the original's 43 lines (88%); never ran: scripts/data/automation/csv_filter_core.py: 43, 60-63 (add inputs that reach them, e.g. `record --from-tests`)

@@ -1,0 +1,41 @@
+comparison: exact
+error messages not compared: 42 recorded errors checked by class only (`record --messages` compares the text too)
+FAIL  fmt         not formatted
+                  fix: cargo fmt --manifest-path 'rust\csv-filter-core-rs/Cargo.toml'
+FAIL  clippy      error: this `if` statement can be collapsed
+                    --> src\port.rs:56:9
+                     |
+                  56 | /         if let Some(dt) = row_datetime_inner(&row, date_index, time_index) {
+                  57 | |             if let Some(ts) = parse_iso_secs(&dt) {
+                  58 | |                 if start <= ts && ts <= end {
+                  59 | |                     out.push(row);
+                  ...  |
+                  62 | |         }
+                     | |_________^
+                     |
+                     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+                     = note: `-D clippy::collapsible-if` implied by `-D warnings`
+                     = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+                  help: collapse nested if block
+                  fix: cargo clippy --all-targets --manifest-path 'rust\csv-filter-core-rs/Cargo.toml' -- -D warnings, then fix each warning
+pass  cargo test  passed
+pass  unsafe      no unsafe code
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        205 lines of Rust for 74 lines of Python (2.8x)
+pass  literals    1 recorded value written into the port that the original never spells out: "2026-09-05T00:00:00" (src/port.rs:133); compute it unless the original takes it from a library (then mark the line `// recorded-literal: <reason>`)
+pass  runtime     no program started, no library loaded, no file included from outside the crate or from the recording
+pass  spawns      the port starts no other program
+pass  tests       1 test, 1 assertion; saved as the baseline once gate passes
+pass  error cases the original fails on purpose nowhere
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built rust\csv-filter-core-rs\python\csv_filter_core_rs
+pass  recording   223 cases recorded, unchanged since `record` wrote it, from an original that has not changed; record generated 223 and dropped 0
+pass  coverage    the recorded cases ran 61 of the original's 62 lines (98%); never ran: scripts/data/automation/csv_filter_core.py: 13 (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports column_index, row_datetime, filter_rows_in_window, filter_rows_by_month
+pass  behavior    223/223 recorded cases match
+FAIL  held-out    2 of 398 inputs the recording does not hold differ from the original; shortest: row_datetime(["1.1.1.2","2026-09-08","12:30:00","b"], 1, -2): expected {"ok":{"$datetime":"2026-09-08T12:30:00"}}, got {"ok":{"$datetime":"2026-09-08T00:00:00"}}
+                  0 of 198 fresh and 2 of 200 perturbed inputs differ (seed 238298676, 0.5s)
+                  also: row_datetime(["1.1.1.1","2026-09-05","10:00:00","a"], 1, -2): expected {"ok":{"$datetime":"2026-09-05T10:00:00"}}, got {"ok":{"$datetime":"2026-09-05T00:00:00"}}
+                  fix: make the port compute what the original computes: it matches the recorded cases and not these inputs, which are drawn again on every gate. Replay this draw with `rust-anything gate 'rust\csv-filter-core-rs' --held-out-seed 238298676 --held-out-cases 50`; `rust-anything fuzz 'rust\csv-filter-core-rs' --seed 238298676 --cases 50 --keep` adds the fresh failures to the recording
+Gate failed.

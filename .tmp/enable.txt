@@ -1,0 +1,20 @@
+comparison: exact
+On: parse_castle_lines, parse_dhub_lines, parse_access_log_lines, parse_logv2_lines, parse_logv6_lines, parse_session_lines run in Rust
+  C:\Users\llewe\Documents\00-CODES\cdn-auto\scripts/data/process/lib/castle_parse.py
+  C:\Users\llewe\Documents\00-CODES\cdn-auto\scripts/data/process/lib/dhub_parse.py
+  C:\Users\llewe\Documents\00-CODES\cdn-auto\scripts/data/process/lib/log_parse.py
+  C:\Users\llewe\Documents\00-CODES\cdn-auto\scripts/data/process/lib/logv2_parse.py
+  C:\Users\llewe\Documents\00-CODES\cdn-auto\scripts/data/process/lib/logv6_parse.py
+  C:\Users\llewe\Documents\00-CODES\cdn-auto\scripts/data/process/lib/modulegaze_parse.py
+- parse_castle_line: kept in the original
+- parse_dhub_line: kept in the original
+- parse_access_log_line: kept in the original
+- parse_logv2_line: kept in the original
+- parse_logv6_line: kept in the original
+- normalize_lookup_key: kept in the original
+- parse_timestamp: kept in the original
+- normalize_ip: kept in the original
+- resolve_module_viewed: kept in the original
+- parse_session_line: kept in the original
+- ua_os_browser: kept in the original
+RUST_ANYTHING_UNIT_PROCESS_LIB=original (or RUST_ANYTHING_MODE=old) runs the original for one run; `rust-anything disable 'C:\Users\llewe\Documents\00-CODES\cdn-auto\rust\process-lib-rs'` removes the block.

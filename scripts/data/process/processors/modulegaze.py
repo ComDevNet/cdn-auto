@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path as _Path
+_LIB = _Path(__file__).resolve().parents[1] / 'lib'
+if str(_LIB) not in sys.path:
+    sys.path.insert(0, str(_LIB))
 #!/usr/bin/env python3
 
 import csv
@@ -10,6 +15,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime
+from modulegaze_parse import parse_session_line as _parse_session_line_impl
+from modulegaze_parse import parse_timestamp, normalize_ip, resolve_module_viewed, normalize_lookup_key
 
 
 HEADER = [
@@ -208,34 +215,8 @@ def iter_text_lines(file_path):
 
 
 def parse_session_line(line, module_index):
-    parts = line.lstrip("\ufeff").strip().split("\t")
-    if len(parts) < 4:
-        return None
+    return _parse_session_line_impl(line, module_index)
 
-    try:
-        timestamp = parse_timestamp(parts[0])
-    except ValueError:
-        return None
-
-    fields = {}
-    for part in parts[1:]:
-        if "=" in part:
-            key, value = part.split("=", 1)
-            fields[key] = value
-
-    user_id = fields.get("userId", "Guest")
-    ip = ""
-    if "|" in user_id:
-        user_id, ip = user_id.rsplit("|", 1)
-
-    return [
-        user_id or "Guest",
-        timestamp.strftime("%H:%M:%S"),
-        normalize_ip(ip),
-        timestamp.strftime("%Y-%m-%d"),
-        resolve_module_viewed(fields, module_index),
-        fields.get("durationSeconds", ""),
-    ]
 
 
 def process_log_file(file_path, module_index):

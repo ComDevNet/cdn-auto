@@ -1,109 +1,28 @@
+import sys
+from pathlib import Path as _Path
+_LIB = _Path(__file__).resolve().parents[1] / 'lib'
+if str(_LIB) not in sys.path:
+    sys.path.insert(0, str(_LIB))
 import os
 import csv
-import json
-import re
 import sys
-from urllib.parse import unquote
-from user_agents import parse
-from datetime import datetime
 from typing import Iterator
 
-# --- Constants ---
-LOG_MESSAGE_PATTERN = re.compile(
-    r'^(\S+)\s-'                # 1. IP Address
-    r'\s\[(.*?)\]\s'            # 2. Timestamp
-    r'"(.*?)"\s'                # 3. Request
-    r'(\d{3})\s'                # 4. Status Code
-    r'(\S+)\s'                  # 5. Response Size
-    r'"(.*?)"\s'                # 6. Referrer (unused)
-    r'"(.*?)"$'                 # 7. User Agent
-)
-
-REQUEST_PATH_PATTERN = re.compile(r'^[A-Z]+\s+(.*?)\s+HTTP/\d\.\d$')
-MODULES_PATTERN = re.compile(r'/modules/([^/]+)/')
-MODULES_LOCATION_PATTERN = re.compile(r'/modules/[^/]+/([^/]+)\.\w+$')
-INTERACTIVE_MAP_PATTERN = re.compile(r'/interactive-map/(\d+-[^/]+)')
-
-GIGABYTE = 1024 ** 3
+from castle_parse import parse_castle_line
 
 
 def process_log_file(file_path: str, error_log_path: str = None) -> Iterator[list]:
-    """
-    Processes a log file line-by-line and yields structured data rows.
-    Invalid lines can optionally be written to an error log.
-    """
+    """Processes a log file line-by-line and yields structured data rows."""
     error_log = open(error_log_path, 'a', encoding='utf-8') if error_log_path else None
-
     with open(file_path, 'r', encoding='utf-8') as log_file:
         for line_number, line in enumerate(log_file, start=1):
-            line = line.strip()
-            if not line:
+            row = parse_castle_line(line)
+            if row is None:
+                if error_log and line.strip():
+                    error_log.write(f"[Parse Error] Line {line_number}: {line}
+")
                 continue
-
-            try:
-                log_entry = json.loads(line)
-                message = log_entry.get("message", "")
-            except json.JSONDecodeError:
-                if error_log:
-                    error_log.write(f"[JSON Error] Line {line_number}: {line}\n")
-                continue
-
-            match = LOG_MESSAGE_PATTERN.match(message)
-            if not match:
-                if error_log:
-                    error_log.write(f"[Regex Mismatch] Line {line_number}: {line}\n")
-                continue
-
-            ip_address, timestamp_str, request, status_code, size_bytes, _, ua_string = match.groups()
-
-            if ip_address.startswith("::ffff:"):
-                ip_address = ip_address[7:]
-
-            try:
-                timestamp = datetime.strptime(timestamp_str, "%Y-%m-%dT%H:%M:%S.%fZ")
-            except ValueError:
-                if error_log:
-                    error_log.write(f"[Timestamp Error] Line {line_number}: {timestamp_str}\n")
-                continue
-
-            path_match = REQUEST_PATH_PATTERN.match(request)
-            path = path_match.group(1) if path_match else ''
-            cleaned_path = unquote(path)
-
-            module_name = 'none'
-            location_viewed = 'none'
-
-            if (modules_match := MODULES_PATTERN.search(cleaned_path)):
-                module_name = modules_match.group(1)
-                if (location_match := MODULES_LOCATION_PATTERN.search(cleaned_path)):
-                    location_viewed = location_match.group(1)
-                    if location_viewed.lower() == 'index':
-                        location_viewed = 'Home Page'
-            elif (interactive_match := INTERACTIVE_MAP_PATTERN.search(cleaned_path)):
-                module_name = 'interactive-map'
-                location_viewed = interactive_match.group(1)
-
-            if location_viewed.lower() == 'card':
-                location_viewed = 'none'
-
-            user_agent = parse(ua_string or "")
-            os_family = user_agent.os.family or 'Unknown'
-            browser_name = user_agent.browser.family or 'Unknown'
-
-            response_size_gb = (int(size_bytes) / GIGABYTE) if size_bytes.isdigit() else 0.0
-
-            yield [
-                ip_address,
-                timestamp.strftime("%Y-%m-%d"),
-                timestamp.strftime("%H:%M:%S"),
-                module_name,
-                location_viewed,
-                status_code,
-                f"{response_size_gb:.5f}",
-                os_family.lower(),
-                browser_name
-            ]
-
+            yield row
     if error_log:
         error_log.close()
 

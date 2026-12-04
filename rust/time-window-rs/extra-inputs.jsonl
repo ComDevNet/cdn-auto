@@ -1,0 +1,9 @@
+{"fn":"compute_window","args":["hourly"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"}}}
+{"fn":"compute_window","args":["daily"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"}}}
+{"fn":"compute_window","args":["weekly"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"}}}
+{"fn":"compute_window","args":["monthly"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"}}}
+{"fn":"compute_window","args":["yearly"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"}}}
+{"fn":"compute_window","args":["custom"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"},"run_interval_seconds":900}}
+{"fn":"compute_window","args":["near_realtime"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"},"run_interval_seconds":900}}
+{"fn":"compute_window","args":["rolling"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"},"run_interval_seconds":900}}
+{"fn":"build_filename","args":["Castle","hourly","v1"],"kwargs":{"now":{"$date":"2026-09-15T14:30:00"}}}

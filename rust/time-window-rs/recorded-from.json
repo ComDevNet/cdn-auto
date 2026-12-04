@@ -1,0 +1,27 @@
+{
+  "unit": "scripts/data/automation/time_window.py",
+  "files": 1,
+  "fingerprint": "be9f717b35f29e18",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 157,
+  "cases_hash": "731759fcd174e7e6",
+  "coverage": {
+    "lines": 152,
+    "reached": 114,
+    "files": [
+      {
+        "file": "scripts/data/automation/time_window.py",
+        "lines": 152,
+        "reached": 114,
+        "missed": "22, 105, 135, 157-158, 160-166, 186-196, 198-199, 202-203, 205-206, 210-212, 214-219"
+      }
+    ]
+  },
+  "generated": 157,
+  "dropped": 0,
+  "inapplicable": 0
+}

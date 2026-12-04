@@ -1,0 +1,122 @@
+{
+  "schema": "rust-anything/gate@1",
+  "at": "2026-12-03T22:34:29Z",
+  "port": "c53fdb9c7f95a464",
+  "passed": false,
+  "failed": [
+    "runtime",
+    "panics"
+  ],
+  "behavior": {
+    "matched": 194,
+    "total": 194
+  },
+  "checks": [
+    {
+      "name": "fmt",
+      "passed": true,
+      "detail": "formatted"
+    },
+    {
+      "name": "clippy",
+      "passed": true,
+      "detail": "no warnings"
+    },
+    {
+      "name": "cargo test",
+      "passed": true,
+      "detail": "passed"
+    },
+    {
+      "name": "unsafe",
+      "passed": true,
+      "detail": "no unsafe code"
+    },
+    {
+      "name": "lockfile",
+      "passed": true,
+      "detail": "Cargo.lock matches Cargo.toml"
+    },
+    {
+      "name": "ported",
+      "passed": true,
+      "detail": "nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "571 lines of Rust for 394 lines of Python (1.4x)"
+    },
+    {
+      "name": "literals",
+      "passed": true,
+      "detail": "no recorded values written into the port"
+    },
+    {
+      "name": "runtime",
+      "passed": false,
+      "detail": "the port must compute its results itself, not run or read the original or the recording:\nsrc/port.rs:207 includes `../data/regexes.yaml`, which holds 6 recorded values",
+      "fix": "compute the results in Rust: a port that starts the original, loads its code or reads the recording only repeats what it was shown"
+    },
+    {
+      "name": "spawns",
+      "passed": true,
+      "detail": "the port starts no other program"
+    },
+    {
+      "name": "tests",
+      "passed": true,
+      "detail": "1 test, 1 assertion; saved as the baseline once gate passes"
+    },
+    {
+      "name": "error cases",
+      "passed": true,
+      "detail": "the original fails on purpose nowhere"
+    },
+    {
+      "name": "panics",
+      "passed": false,
+      "detail": "the original returns an error here, so the port must too (return Err), or mark a state the original also treats as impossible with `// INFALLIBLE: <why>`\nsrc/port.rs:208 `.expect(` in ua_parser (called from parse_castle_lines)",
+      "fix": "rust-anything diff 'rust\\process-lib-rs' to see the cases where the port's errors differ"
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "detail": "built rust\\process-lib-rs\\python\\process_lib_rs"
+    },
+    {
+      "name": "recording",
+      "passed": true,
+      "detail": "194 cases recorded, unchanged since `record` wrote it, from an original that has not changed; record generated 194 and dropped 0"
+    },
+    {
+      "name": "coverage",
+      "passed": true,
+      "detail": "the recorded cases ran 294 of the original's 330 lines (89%); never ran: scripts/data/process/lib/modulegaze_parse.py: 29-31, 36, 45-49, 59-60; scripts/data/process/lib/dhub_parse.py: 25-27, 32-36, 46, 50; scripts/data/process/lib/castle_parse.py: 38, 44-45, 57-59, 61; scripts/data/process/lib/logv6_parse.py: 29-31, 36, 46, 50; 1 more file, listed in recorded-from.json (add inputs that reach them, e.g. `record --from-tests`)"
+    },
+    {
+      "name": "api",
+      "passed": true,
+      "detail": "exports parse_castle_lines, parse_dhub_lines, parse_access_log_lines, parse_logv2_lines, parse_logv6_lines, parse_session_lines"
+    },
+    {
+      "name": "behavior",
+      "passed": true,
+      "detail": "194/194 recorded cases match"
+    },
+    {
+      "name": "held-out",
+      "passed": true,
+      "detail": "276 fresh and 300 perturbed inputs match the original (seed 929074872, 2.5s)"
+    }
+  ],
+  "comparison": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "unchecked_messages": 1,
+    "known_diffs": 0,
+    "dropped": 0
+  },
+  "notes": []
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "scripts/data/automation/time_window.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "time-window-rs",
+  "exports": [
+    {
+      "name": "compute_window",
+      "file": "scripts/data/automation/time_window.py",
+      "line": 17,
+      "params": [
+        {
+          "name": "schedule_type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "datetime | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "run_interval_seconds",
+          "ts_type": "int | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "Window",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "build_filename",
+      "file": "scripts/data/automation/time_window.py",
+      "line": 132,
+      "params": [
+        {
+          "name": "location",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "schedule_type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "suffix",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "datetime | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "window",
+          "ts_type": "Window | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "run_interval_seconds",
+          "ts_type": "int | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "emit_shell",
+      "file": "scripts/data/automation/time_window.py",
+      "line": 144,
+      "reason": "a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves"
+    },
+    {
+      "name": "Window",
+      "file": "scripts/data/automation/time_window.py",
+      "line": 10,
+      "reason": "class: decorated with `@dataclass`, public class attribute `end`, public class attribute `file_stamp`, public class attribute `label`, public class attribute `start`"
+    }
+  ],
+  "allocator": "rusty_alloc"
+}

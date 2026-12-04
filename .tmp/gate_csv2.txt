@@ -1,0 +1,23 @@
+comparison: exact
+error messages not compared: 42 recorded errors checked by class only (`record --messages` compares the text too)
+note: escape hatches in the code: 1 of `// recorded-literal:`, 0 of `// INFALLIBLE:`
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      no unsafe code
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        216 lines of Rust for 74 lines of Python (2.9x)
+pass  literals    no recorded values written into the port; 1 value exempted by `// recorded-literal:` (the marker excuses at most 2)
+pass  runtime     no program started, no library loaded, no file included from outside the crate or from the recording
+pass  spawns      the port starts no other program
+pass  tests       1 test, 1 assertion; saved as the baseline once gate passes
+pass  error cases the original fails on purpose nowhere
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built rust\csv-filter-core-rs\python\csv_filter_core_rs
+pass  recording   223 cases recorded, unchanged since `record` wrote it, from an original that has not changed; record generated 223 and dropped 0
+pass  coverage    the recorded cases ran 61 of the original's 62 lines (98%); never ran: scripts/data/automation/csv_filter_core.py: 13 (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports column_index, row_datetime, filter_rows_in_window, filter_rows_by_month
+pass  behavior    223/223 recorded cases match
+pass  held-out    199 fresh and 200 perturbed inputs match the original (seed 791129116, 0.3s)
+Gate passed.

@@ -1,0 +1,11 @@
+comparison: exact
+error messages not compared: 136 recorded errors checked by class only (`record --messages` compares the text too)
+154/157 cases match
+1 distinct difference in 3 cases:
+     3  fd2447a3  build_filename: throw $ (value)
+- build_filename("a..b", "./x/**/*.jsona", "ns:key.path﻿bom", {"$undefined":true}, true, 255): expected {"error":"ValueError: Unsupported schedule type: ./x/**/*.jsona"}, got {"error":"TypeError: expected Window"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("name-1", "ab", "key_name-1", ["a",1], ["a",1], 42): expected {"error":"ValueError: Unsupported schedule type: ab"}, got {"error":"TypeError: expected Window"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"
+- build_filename("ab", "trailing.", "﻿bom", {"a":"b"}, [], {"$undefined":true}): expected {"error":"ValueError: Unsupported schedule type: trailing."}, got {"error":"TypeError: expected Window"}
+  at throw $, char 0: expected "⟨V⟩alueError: Unsup…", got "⟨T⟩ypeError: expect…"

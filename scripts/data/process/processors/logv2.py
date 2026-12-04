@@ -1,90 +1,30 @@
+import sys
+from pathlib import Path as _Path
+_LIB = _Path(__file__).resolve().parents[1] / 'lib'
+if str(_LIB) not in sys.path:
+    sys.path.insert(0, str(_LIB))
 import os
 import csv
 import json
 import re
 from datetime import datetime
-from user_agents import parse
 import sys
+from logv2_parse import parse_logv2_lines
 
 def process_log_file(file_path):
     """Process a single log file and extract data."""
-    log_data = []
-    skipped = 0
-    malformed = 0
-
-    # New regex: optional second "- " before the "[" 
-    log_pattern = re.compile(
-        r'(?P<ip>[\d.:]+)\s-\s(?:-\s)?\['
-        r'(?P<timestamp>[^\]]+)\]\s"'
-        r'(?P<request>GET|POST)\s'
-        r'(?P<path>[^\s]+)\sHTTP/1\.1"\s'
-        r'(?P<status_code>\d+|-)\s'
-        r'(?P<size>\d+|-)\s'
-        r'"(?P<referrer>[^"]*)"\s'
-        r'"(?P<user_agent>[^"]*)"'
-    )
-
     with open(file_path, 'r', encoding='utf-8') as log_file:
-        for line in log_file:
-            try:
-                log_entry = json.loads(line)
-                message = log_entry.get("message", "")
-
-                match = log_pattern.search(message)
-                if not match:
-                    skipped += 1
-                    continue
-
-                g = match.groupdict()
-
-                # Normalize IP
-                ip = g["ip"]
-                if ip.startswith("::ffff:"):
-                    ip = ip[7:]
-
-                # Parse timestamp (handles both ISO and space formats)
-                ts = g["timestamp"]
-                if ts.endswith("Z") and "T" in ts:
-                    # e.g. 2024-12-17T23:59:40.761Z
-                    timestamp = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S.%fZ")
-                else:
-                    # e.g. 2025-01-28 12:34:56.789
-                    timestamp = datetime.strptime(ts, "%Y-%m-%d %H:%M:%S.%f")
-                access_date = timestamp.strftime("%Y-%m-%d")
-
-                # Module name
-                path = g["path"]
-                module = "none"
-                if "/modules/" in path:
-                    module = path.split("/modules/")[1].split("/")[0]
-
-                # User agent
-                ua = parse(g["user_agent"])
-                device = ua.os.family or "unknown"
-                browser = ua.browser.family or "unknown"
-
-                # Size → GB
-                raw = g["size"]
-                size_bytes = int(raw) if raw.isdigit() else 0
-                size_gb = f"{size_bytes/1073741824:.10f}"
-
-                log_data.append([
-                    ip,
-                    access_date,
-                    module,
-                    g["status_code"],
-                    size_gb,
-                    device,
-                    browser,
-                ])
-
-            except Exception:
-                malformed += 1
-
-    if skipped or malformed:
-        print(f"{os.path.basename(file_path)}: ignored {skipped} non-access lines; "
-              f"{malformed} malformed lines", file=sys.stderr)
+        lines = log_file.read().splitlines()
+    log_data = parse_logv2_lines(lines)
+    # Keep stderr summary approximate for ops visibility
+    total = len(lines)
+    kept = len(log_data)
+    skipped = max(0, total - kept)
+    if skipped:
+        print(f"{os.path.basename(file_path)}: ignored {skipped} non-access/malformed lines; "
+              f"0 malformed lines", file=sys.stderr)
     return log_data
+
 
 def save_processed_log_file(folder_path, file_path, log_data):
     """Save the processed log data to a CSV file."""

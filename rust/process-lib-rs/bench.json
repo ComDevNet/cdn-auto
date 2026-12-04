@@ -1,0 +1,44 @@
+[
+  {
+    "fn": "parse_castle_lines",
+    "cases": 32,
+    "original_ns": 219993.85776012036,
+    "rust_ns": 27200.883151517308,
+    "speedup": 8.087746876992439
+  },
+  {
+    "fn": "parse_dhub_lines",
+    "cases": 32,
+    "original_ns": 181834.2857144931,
+    "rust_ns": 28287.287896461967,
+    "speedup": 6.428127234397612
+  },
+  {
+    "fn": "parse_access_log_lines",
+    "cases": 32,
+    "original_ns": 240341.31945006302,
+    "rust_ns": 22265.35809647019,
+    "speedup": 10.794406198576487
+  },
+  {
+    "fn": "parse_logv2_lines",
+    "cases": 33,
+    "original_ns": 213597.70114887838,
+    "rust_ns": 29243.924825046983,
+    "speedup": 7.304002538193339
+  },
+  {
+    "fn": "parse_logv6_lines",
+    "cases": 32,
+    "original_ns": 198377.6367211476,
+    "rust_ns": 31754.758883327326,
+    "speedup": 6.247178177293759
+  },
+  {
+    "fn": "parse_session_lines",
+    "cases": 33,
+    "original_ns": 115418.98227685485,
+    "rust_ns": 16345.283018430926,
+    "speedup": 7.061302159571572
+  }
+]

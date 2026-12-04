@@ -1,0 +1,22 @@
+comparison: exact
+error messages not compared: 1 recorded error checked by class only (`record --messages` compares the text too)
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      no unsafe code
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        668 lines of Rust for 394 lines of Python (1.7x)
+pass  literals    no recorded values written into the port
+pass  runtime     no program started, no library loaded, no file included from outside the crate or from the recording
+pass  spawns      the port starts no other program
+pass  tests       1 test, 1 assertion, none removed since the last passing gate
+pass  error cases the original fails on purpose nowhere
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built rust\process-lib-rs\python\process_lib_rs
+pass  recording   194 cases recorded, unchanged since `record` wrote it, from an original that has not changed; record generated 194 and dropped 0
+pass  coverage    the recorded cases ran 294 of the original's 330 lines (89%); never ran: scripts/data/process/lib/modulegaze_parse.py: 29-31, 36, 45-49, 59-60; scripts/data/process/lib/dhub_parse.py: 25-27, 32-36, 46, 50; scripts/data/process/lib/castle_parse.py: 38, 44-45, 57-59, 61; scripts/data/process/lib/logv6_parse.py: 29-31, 36, 46, 50; 1 more file, listed in recorded-from.json (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports parse_castle_lines, parse_dhub_lines, parse_access_log_lines, parse_logv2_lines, parse_logv6_lines, parse_session_lines
+pass  behavior    194/194 recorded cases match
+pass  held-out    275 fresh and 300 perturbed inputs match the original (seed 295248064, 0.8s)
+Gate passed.

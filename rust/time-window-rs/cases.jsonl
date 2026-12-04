@@ -1,0 +1,157 @@
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["ns:key.path", null], "error": "ValueError: Unsupported schedule type: ns:key.path", "post": true}
+{"fn": "compute_window", "args": ["straße", {"$undefined": true}, 42], "error": "ValueError: Unsupported schedule type: straße", "post": true}
+{"fn": "compute_window", "args": ["﻿boma..b", {"$undefined": true}, 2147483647], "error": "ValueError: Unsupported schedule type: ﻿boma..b", "post": true}
+{"fn": "compute_window", "args": ["hello", null], "error": "ValueError: Unsupported schedule type: hello", "post": true}
+{"fn": "compute_window", "args": ["tab\tseparated", {"$undefined": true}, -2147483648], "error": "ValueError: Unsupported schedule type: tab\tseparated", "post": true}
+{"fn": "compute_window", "args": ["key_name-1", {"$undefined": true}, -1], "error": "ValueError: Unsupported schedule type: key_name-1", "post": true}
+{"fn": "compute_window", "args": ["😀", {}, -1], "error": "ValueError: Unsupported schedule type: 😀", "post": true}
+{"fn": "compute_window", "args": ["./x/**/*.json", null, 7], "error": "ValueError: Unsupported schedule type: ./x/**/*.json", "post": true}
+{"fn": "compute_window", "args": ["a😀b😀ctrailing.", {"$undefined": true}], "error": "ValueError: Unsupported schedule type: a😀b😀ctrailing.", "post": true}
+{"fn": "compute_window", "args": ["src/a/b.ts", ["a", 1], 255], "error": "ValueError: Unsupported schedule type: src/a/b.ts", "post": true}
+{"fn": "compute_window", "args": ["x", "x", 42], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "compute_window", "args": [".leading", "g", 9223372036854775807], "error": "ValueError: Invalid isoformat string: 'g'", "post": true}
+{"fn": "compute_window", "args": ["tab\tseparated", {"$undefined": true}, -1], "error": "ValueError: Unsupported schedule type: tab\tseparated", "post": true}
+{"fn": "compute_window", "args": ["😀", {"$undefined": true}, -1], "error": "ValueError: Unsupported schedule type: 😀", "post": true}
+{"fn": "compute_window", "args": ["  padded  ", 0, {"$undefined": true}], "error": "ValueError: Unsupported schedule type:   padded  ", "post": true}
+{"fn": "compute_window", "args": ["  padded  ", {"$undefined": true}, 2147483647], "error": "ValueError: Unsupported schedule type:   padded  ", "post": true}
+{"fn": "compute_window", "args": ["emoji 👍🏽 mix", {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: emoji 👍🏽 mix", "post": true}
+{"fn": "compute_window", "args": ["é", {"$undefined": true}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: é", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキストİstanbul", {"$undefined": true}, 2], "error": "ValueError: Unsupported schedule type: 日本語のテキストİstanbul", "post": true}
+{"fn": "compute_window", "args": ["hellotab\tseparated", null, -1], "error": "ValueError: Unsupported schedule type: hellotab\tseparated", "post": true}
+{"fn": "compute_window", "args": ["a.b.c", {"$undefined": true}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: a.b.c", "post": true}
+{"fn": "compute_window", "args": ["abc", {"$undefined": true}, -2147483648], "error": "ValueError: Unsupported schedule type: abc", "post": true}
+{"fn": "compute_window", "args": ["Hello World", true, 0], "error": "ValueError: Unsupported schedule type: Hello World", "post": true}
+{"fn": "compute_window", "args": ["éHello World", {"$undefined": true}, 42], "error": "ValueError: Unsupported schedule type: éHello World", "post": true}
+{"fn": "compute_window", "args": ["straße", {"$undefined": true}, 7], "error": "ValueError: Unsupported schedule type: straße", "post": true}
+{"fn": "compute_window", "args": ["😀", [], 100], "error": "ValueError: Unsupported schedule type: 😀", "post": true}
+{"fn": "compute_window", "args": ["HELLO", {"$undefined": true}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "compute_window", "args": ["ΣΊΣΥΦΟΣ", {"a": {"b": "c"}}, 2147483647], "error": "ValueError: Unsupported schedule type: ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "compute_window", "args": ["é", {"a": "b"}, -2147483648], "error": "ValueError: Unsupported schedule type: é", "post": true}
+{"fn": "compute_window", "args": ["héllo wörld", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: héllo wörld", "post": true}
+{"fn": "compute_window", "args": ["👍🏽 thumbs", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: 👍🏽 thumbs", "post": true}
+{"fn": "compute_window", "args": ["日本語", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: 日本語", "post": true}
+{"fn": "compute_window", "args": ["", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: ", "post": true}
+{"fn": "compute_window", "args": ["é", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: é", "post": true}
+{"fn": "compute_window", "args": ["İstanbul", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: İstanbul", "post": true}
+{"fn": "compute_window", "args": ["straße", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: straße", "post": true}
+{"fn": "compute_window", "args": ["ılık ırmak", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: ılık ırmak", "post": true}
+{"fn": "compute_window", "args": ["👨‍👩‍👧 family", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: 👨‍👩‍👧 family", "post": true}
+{"fn": "compute_window", "args": ["a b", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: a b", "post": true}
+{"fn": "compute_window", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "compute_window", "args": ["a😀b", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: a😀b", "post": true}
+{"fn": "compute_window", "args": ["﻿bom", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: ﻿bom", "post": true}
+{"fn": "compute_window", "args": ["a²b x½ y①", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: a²b x½ y①", "post": true}
+{"fn": "compute_window", "args": ["aⅠb Ⅻ", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: aⅠb Ⅻ", "post": true}
+{"fn": "compute_window", "args": ["a𐐀b 𝐀bc", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: a𐐀b 𝐀bc", "post": true}
+{"fn": "compute_window", "args": ["कि ٣٤", {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: कि ٣٤", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, -7], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, -1], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, 0], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, 2147483648], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, -2147483649], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, 9007199254740993], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, 9223372036854775807], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "compute_window", "args": ["日本語のテキスト", {"$undefined": true}, -9223372036854775808], "error": "ValueError: Unsupported schedule type: 日本語のテキスト", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["é  padded  ", "tab\tseparated", "İstanbula.b.c", {"$undefined": true}, {"$object": "Window", "attrs": {"start": 0, "end": [], "file_stamp": "trailing.", "label": "  padded  ΣΊΣΥΦΟΣ"}}, 0], "ok": "é  padded  _trailing._İstanbula.b.c.csv", "post": true}
+{"fn": "build_filename", "args": ["", ".leading", ":", [], {"$object": "Window", "attrs": {"start": {}, "end": {}, "file_stamp": "éemoji 👍🏽 mix", "label": "😀"}}, -100], "ok": "_éemoji 👍🏽 mix_:.csv", "post": true}
+{"fn": "build_filename", "args": ["a..b", "./x/**/*.jsona", "ns:key.path﻿bom", {"$undefined": true}, true, 255], "error": "ValueError: Unsupported schedule type: ./x/**/*.jsona", "post": true}
+{"fn": "build_filename", "args": ["a", "abc", "tab\tseparatedé", {"$undefined": true}, {"$undefined": true}, 100], "error": "ValueError: Unsupported schedule type: abc", "post": true}
+{"fn": "build_filename", "args": ["emoji 👍🏽 mix", "ns:key.path", "{name} has {count} items", {"a": {"b": "c"}}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: ns:key.path", "post": true}
+{"fn": "build_filename", "args": [" 👍🏽 mix", "{name} has {count} itemsemoji 👍🏽 mix", ":", {"$undefined": true}, {"$object": "Window", "attrs": {"start": [], "end": 0, "file_stamp": ":", "label": "key_name-1line1\nline2"}}, 42], "ok": " 👍🏽 mix_:_:.csv", "post": true}
+{"fn": "build_filename", "args": ["a:b:ca😀b😀c", "", "trailing.", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: ", "post": true}
+{"fn": "build_filename", "args": ["﻿bom", "line1\nline2", "bom", {"$undefined": true}, {"$undefined": true}, -100], "error": "ValueError: Unsupported schedule type: line1\nline2", "post": true}
+{"fn": "build_filename", "args": ["tab\tseparatedΣΊΣΥΦΟΣ", "hello world", ".leadinga😀b😀c", {"$undefined": true}, {"$object": "Window", "attrs": {"start": {"a": "b"}, "end": 0, "file_stamp": "hello world", "label": "trailing."}}, -1], "ok": "tab\tseparatedΣΊΣΥΦΟΣ_hello world_.leadinga😀b😀c.csv", "post": true}
+{"fn": "build_filename", "args": ["ns:key.path", "ns:key", "ab", {"$undefined": true}, {"$object": "Window", "attrs": {"start": [], "end": "x", "file_stamp": "  padded  ", "label": "tab\tseparated"}}, {"$undefined": true}], "ok": "ns:key.path_  padded  _ab.csv", "post": true}
+{"fn": "build_filename", "args": ["tab\tseparated", "a.b.csrc/a/b.ts", "trailing.", {"a": "b"}, null, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: a.b.csrc/a/b.ts", "post": true}
+{"fn": "build_filename", "args": ["./x/**/*.json", "c", "a:b:c", {"$undefined": true}, {"$undefined": true}, 255], "error": "ValueError: Unsupported schedule type: c", "post": true}
+{"fn": "build_filename", "args": ["HELLOkey_name-1", "😀", "abc", {"$undefined": true}, {"$undefined": true}, -1], "error": "ValueError: Unsupported schedule type: 😀", "post": true}
+{"fn": "build_filename", "args": [" world", "hello world", ":", null, {"$undefined": true}, 9223372036854775807], "error": "ValueError: Unsupported schedule type: hello world", "post": true}
+{"fn": "build_filename", "args": ["name-1", "ab", "key_name-1", ["a", 1], ["a", 1], 42], "error": "ValueError: Unsupported schedule type: ab", "post": true}
+{"fn": "build_filename", "args": ["key_name-1straße", "hello", "a:b:cns:key.path", {}, {"$undefined": true}, 0], "error": "ValueError: Unsupported schedule type: hello", "post": true}
+{"fn": "build_filename", "args": ["", "straße", "HELLO", {"$undefined": true}, {"$undefined": true}, 9223372036854775807], "error": "ValueError: Unsupported schedule type: straße", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "é", "src/a/b.ts", "x", {"$object": "Window", "attrs": {"start": "x", "end": [], "file_stamp": "  padded  ", "label": "./x/**/*.json"}}, -1], "ok": "line1\nline2_  padded  _src/a/b.ts.csv", "post": true}
+{"fn": "build_filename", "args": ["", "é", "́", {"$undefined": true}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: é", "post": true}
+{"fn": "build_filename", "args": ["aünïcödé", "src/a/b.ts", "﻿bom", "x", {"$undefined": true}, 100], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "ns:key.path", "  padded  ns:key.path", {"$undefined": true}, {"$object": "Window", "attrs": {"start": [], "end": {"a": "b"}, "file_stamp": "a:b:c", "label": ".leading"}}, 100], "ok": "line1\nline2_a:b:c_  padded  ns:key.path.csv", "post": true}
+{"fn": "build_filename", "args": ["﻿bomhello", "﻿bomh", "  padded  a😀b😀c", "x", {"$undefined": true}, 0], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "build_filename", "args": ["  padded  ", "a.b.c", "emoji 👍🏽 mixİstanbul", {}, {"$undefined": true}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: a.b.c", "post": true}
+{"fn": "build_filename", "args": ["😀", "{name} has {count} items", "a😀b😀c", true, {"$object": "Window", "attrs": {"start": 0, "end": [], "file_stamp": "straße", "label": ":"}}, 2147483647], "ok": "😀_straße_a😀b😀c.csv", "post": true}
+{"fn": "build_filename", "args": ["straße", "a.b.c", "ns:key.path", true, {"$object": "Window", "attrs": {"start": ["a", 1], "end": "x", "file_stamp": "a.b.c", "label": "ns:key.path"}}, 0], "ok": "straße_a.b.c_ns:key.path.csv", "post": true}
+{"fn": "build_filename", "args": [":", "./x/**/*.json", "😀", {"a": "b"}, {"$object": "Window", "attrs": {"start": true, "end": {}, "file_stamp": "a", "label": "{name} has {count} items"}}, 7], "ok": ":_a_😀.csv", "post": true}
+{"fn": "build_filename", "args": ["ns:key.path", "a.b.c", "éhello world", ["a", 1], {"$undefined": true}, 9223372036854775807], "error": "ValueError: Unsupported schedule type: a.b.c", "post": true}
+{"fn": "build_filename", "args": ["{name} has {count} items", "", ":", {"$undefined": true}, {"$undefined": true}, 2], "error": "ValueError: Unsupported schedule type: ", "post": true}
+{"fn": "build_filename", "args": ["ab", "trailing.", "﻿bom", {"a": "b"}, [], {"$undefined": true}], "error": "ValueError: Unsupported schedule type: trailing.", "post": true}
+{"fn": "build_filename", "args": ["héllo wörld", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["👍🏽 thumbs", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["日本語", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["é", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["İstanbul", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["straße", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["ılık ırmak", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["👨‍👩‍👧 family", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["a b", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["ΣΊΣΥΦΟΣ", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["a😀b", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["﻿bom", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["a²b x½ y①", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["aⅠb Ⅻ", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["a𐐀b 𝐀bc", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["कि ٣٤", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "héllo wörld", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: héllo wörld", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "👍🏽 thumbs", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: 👍🏽 thumbs", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "日本語", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: 日本語", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: ", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "é", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: é", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "İstanbul", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: İstanbul", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "straße", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: straße", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "ılık ırmak", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: ılık ırmak", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "👨‍👩‍👧 family", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: 👨‍👩‍👧 family", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "a b", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: a b", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "ΣΊΣΥΦΟΣ", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "a😀b", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: a😀b", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "﻿bom", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: ﻿bom", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "a²b x½ y①", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: a²b x½ y①", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "aⅠb Ⅻ", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: aⅠb Ⅻ", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "a𐐀b 𝐀bc", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: a𐐀b 𝐀bc", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "कि ٣٤", "a:b:c", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: कि ٣٤", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "héllo wörld", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "👍🏽 thumbs", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "日本語", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "é", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "İstanbul", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "straße", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "ılık ırmak", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "👨‍👩‍👧 family", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a b", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "ΣΊΣΥΦΟΣ", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a😀b", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "﻿bom", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a²b x½ y①", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "aⅠb Ⅻ", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a𐐀b 𝐀bc", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "कि ٣٤", {"a": "b"}, {"$undefined": true}, 1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, {"$undefined": true}], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, -7], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, -1], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 0], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 2147483648], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, -2147483649], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 9007199254740993], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, 9223372036854775807], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["line1\nline2", "HELLO", "a:b:c", {"a": "b"}, {"$undefined": true}, -9223372036854775808], "error": "ValueError: Unsupported schedule type: HELLO", "post": true}
+{"fn": "build_filename", "args": ["Castle", "hourly", "access", {"$datetime": "2026-09-14T14:22:30"}], "ok": "Castle_13_14_09_2026_access.csv", "post": true}
+{"fn": "compute_window", "args": ["daily", {"$datetime": "2026-09-14T14:22:30"}], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-13T00:00:00"}, "end": {"$datetime": "2026-09-13T23:59:59"}, "file_stamp": "13_09_2026", "label": "2026-09-13 (entire day)"}}, "post": true}
+{"fn": "compute_window", "args": ["hourly", {"$datetime": "2026-09-14T14:22:30"}], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-14T13:00:00"}, "end": {"$datetime": "2026-09-14T13:59:59"}, "file_stamp": "13_14_09_2026", "label": "2026-09-14 13:00 to 13:59:59"}}, "post": true}
+{"fn": "compute_window", "args": ["weekly", {"$datetime": "2026-09-14T14:22:30"}], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-07T00:00:00"}, "end": {"$datetime": "2026-09-13T23:59:59"}, "file_stamp": "36_09_2026", "label": "Week 36 (2026-09-07 to 2026-09-13)"}}, "post": true}
+{"fn": "compute_window", "args": ["monthly", {"$datetime": "2026-09-14T14:22:30"}], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-08-01T00:00:00"}, "end": {"$datetime": "2026-08-31T23:59:59"}, "file_stamp": "08_2026", "label": "August 2026"}}, "post": true}
+{"fn": "compute_window", "args": ["near_realtime", {"$datetime": "2026-09-14T14:22:30"}, 900], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-14T00:00:00"}, "end": {"$datetime": "2026-09-14T14:22:30"}, "file_stamp": "nr_20260914_1415_900s", "label": "Near-realtime today→now (2026-09-14 00:00:00 to 2026-09-14 14:22:30; stamp 14:15/900s)"}}, "post": true}
+{"fn": "compute_window", "args": ["near_realtime", {"$datetime": "2026-09-14T14:28:00"}, 900], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-14T00:00:00"}, "end": {"$datetime": "2026-09-14T14:28:00"}, "file_stamp": "nr_20260914_1415_900s", "label": "Near-realtime today→now (2026-09-14 00:00:00 to 2026-09-14 14:28:00; stamp 14:15/900s)"}}, "post": true}
+{"fn": "compute_window", "args": ["near_realtime", {"$datetime": "2026-09-14T14:30:00"}, 900], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-14T00:00:00"}, "end": {"$datetime": "2026-09-14T14:30:00"}, "file_stamp": "nr_20260914_1430_900s", "label": "Near-realtime today→now (2026-09-14 00:00:00 to 2026-09-14 14:30:00; stamp 14:30/900s)"}}, "post": true}
+{"fn": "compute_window", "args": ["yearly", {"$datetime": "2026-09-14T14:22:30"}], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2025-01-01T00:00:00"}, "end": {"$datetime": "2025-12-31T23:59:59"}, "file_stamp": "2025", "label": "2025"}}, "post": true}
+{"fn": "compute_window", "args": ["custom", {"$datetime": "2026-09-14T14:22:30"}, 900], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-14T14:00:00"}, "end": {"$datetime": "2026-09-14T14:14:59"}, "file_stamp": "custom_20260914_140000_900s", "label": "Last completed 900s interval (2026-09-14 14:00:00 to 2026-09-14 14:14:59)"}}, "post": true}
+{"fn": "compute_window", "args": ["hourly", {"$datetime": "2026-09-14T14:22:30"}, null], "ok": {"$object": "Window", "attrs": {"start": {"$datetime": "2026-09-14T13:00:00"}, "end": {"$datetime": "2026-09-14T13:59:59"}, "file_stamp": "13_14_09_2026", "label": "2026-09-14 13:00 to 13:59:59"}}, "post": true}

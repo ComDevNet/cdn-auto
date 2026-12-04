@@ -12,13 +12,8 @@ import os
 import sys
 from datetime import datetime
 
+from csv_filter_core import column_index, row_datetime
 
-def column_index(header, column_name, fallback=None):
-    normalized = [value.strip().lower() for value in header]
-    try:
-        return normalized.index(column_name.strip().lower())
-    except ValueError:
-        return fallback
 
 
 def filter_day(folder: str, location: str, day: str, suffix: str = "access_logs") -> str | None:

@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "scripts/data/process/processors/log_parse.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "parse-access-log-lines-rs",
+  "exports": [
+    {
+      "name": "parse_access_log_lines",
+      "file": "scripts/data/process/processors/log_parse.py",
+      "line": 60,
+      "params": [
+        {
+          "name": "lines",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "parse_access_log_line",
+      "file": "scripts/data/process/processors/log_parse.py",
+      "line": 18,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    }
+  ]
+}

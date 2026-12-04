@@ -1,0 +1,9 @@
+PASS: near_realtime + legacy schedule windows
+Captured 11 calls from the tests:
+  build_filename: 1
+  compute_window: 10
+Recorded 157 cases (136 threw) in C:\Users\llewe\Documents\00-CODES\cdn-auto\rust\time-window-rs\cases.jsonl
+  build_filename: 91
+  compute_window: 66
+Warning: 136 of 157 recorded cases threw: the generated inputs probably do not fit the function's parameters, so the recording mostly checks error paths. Add real inputs with --inputs, annotate the parameter types, or record the original's own tests with --from-tests.
+Coverage: the recorded cases ran 114 of the original's 150 lines (76%); never ran: scripts/data/automation/time_window.py: 22, 105, 135, 157-163, 183-193, 195-196, 199-200, 202-203, 207-209, 211-216 (add inputs that reach them, e.g. `record --from-tests`)

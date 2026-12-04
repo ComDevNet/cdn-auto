@@ -1,0 +1,27 @@
+{
+  "unit": "scripts/data/process/processors/log_parse.py",
+  "files": 1,
+  "fingerprint": "41fde74a4a9f421a",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 205,
+  "cases_hash": "8f19ffdcbb7d3a0a",
+  "coverage": {
+    "lines": 47,
+    "reached": 47,
+    "files": [
+      {
+        "file": "scripts/data/process/processors/log_parse.py",
+        "lines": 47,
+        "reached": 47,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 205,
+  "dropped": 0,
+  "inapplicable": 0
+}

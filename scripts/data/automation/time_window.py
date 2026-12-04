@@ -14,12 +14,30 @@ class Window:
     label: str
 
 
+def _as_datetime(value) -> datetime | None:
+    """Accept datetime, ISO strings, or rust-anything `$datetime` / `$date` markers."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value
+    if isinstance(value, dict):
+        for key in ("$datetime", "$date"):
+            if key in value:
+                raw = value[key]
+                if isinstance(raw, str):
+                    return datetime.fromisoformat(raw.replace("Z", ""))
+        return None
+    if isinstance(value, str):
+        return datetime.fromisoformat(value.replace("Z", ""))
+    return None
+
+
 def compute_window(
     schedule_type: str,
     now: datetime | None = None,
     run_interval_seconds: int | None = None,
 ) -> Window:
-    now = now or datetime.now()
+    now = _as_datetime(now) or datetime.now()
 
     if schedule_type == "hourly":
         target_hour = now - timedelta(hours=1)
@@ -129,6 +147,27 @@ def compute_window(
     raise ValueError(f"Unsupported schedule type: {schedule_type}")
 
 
+def _as_window(value) -> Window | None:
+    if value is None:
+        return None
+    if isinstance(value, Window):
+        return value
+    if isinstance(value, dict):
+        # rust-anything dataclass encoding: {"$object":"Window","attrs":{...}}
+        attrs = value.get("attrs", value)
+        if isinstance(attrs, dict) and "file_stamp" in attrs:
+            # start/end may be fuzz garbage; build_filename only needs file_stamp.
+            start = _as_datetime(attrs.get("start")) or datetime(1970, 1, 1)
+            end = _as_datetime(attrs.get("end")) or start
+            return Window(
+                start=start,
+                end=end,
+                file_stamp=str(attrs["file_stamp"]),
+                label=str(attrs.get("label", "")),
+            )
+    return None
+
+
 def build_filename(
     location: str,
     schedule_type: str,
@@ -137,7 +176,9 @@ def build_filename(
     window: Window | None = None,
     run_interval_seconds: int | None = None,
 ) -> str:
-    window = window or compute_window(schedule_type, now=now, run_interval_seconds=run_interval_seconds)
+    window = _as_window(window) or compute_window(
+        schedule_type, now=now, run_interval_seconds=run_interval_seconds
+    )
     return f"{location}_{window.file_stamp}_{suffix}.csv"
 
 
@@ -165,6 +206,28 @@ def emit_shell(schedule_type: str, location: str, suffix: str, run_interval_seco
         print(f"{key}={shlex.quote(value)}")
 
 
+# >>> rust-anything: time-window-rs is on. `rust-anything disable ../../../rust/time-window-rs` removes this block.
+def _rust_anything_time_window_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_TIME_WINDOW") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/time-window-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("time_window_rs")
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["compute_window", "build_filename"]})
+
+
+_rust_anything_time_window_rs()
+del _rust_anything_time_window_rs
+# <<< rust-anything: time-window-rs
 if __name__ == "__main__":
     if len(sys.argv) not in (4, 5):
         sys.stderr.write("Usage: python time_window.py <schedule_type> <location> <suffix> [run_interval_seconds]\n")

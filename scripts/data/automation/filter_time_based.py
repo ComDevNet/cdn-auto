@@ -6,14 +6,8 @@ import sys
 from datetime import datetime
 
 from time_window import build_filename, compute_window
+from csv_filter_core import column_index, filter_rows_in_window, row_datetime
 
-
-def column_index(header, column_name, fallback=None):
-    normalized = [value.strip().lower() for value in header]
-    try:
-        return normalized.index(column_name.strip().lower())
-    except ValueError:
-        return fallback
 
 
 def process_time_based_csv(folder, location, schedule_type, run_interval_seconds=None, suffix="access_logs"):

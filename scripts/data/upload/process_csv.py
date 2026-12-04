@@ -4,13 +4,10 @@ import sys
 import os
 import csv
 from datetime import datetime, timedelta
-
-def column_index(header, column_name, fallback=None):
-    normalized = [value.strip().lower() for value in header]
-    try:
-        return normalized.index(column_name.strip().lower())
-    except ValueError:
-        return fallback
+from pathlib import Path as _P
+import sys
+sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "automation"))
+from csv_filter_core import column_index, filter_rows_by_month
 
 
 def process_csv(folder, location, month, processed_file_name, mode='year', suffix='access_logs'):

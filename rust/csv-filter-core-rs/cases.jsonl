@@ -1,0 +1,223 @@
+{"fn": "column_index", "args": [[], "é", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [["😀"], "./x/**/*.json", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "column_index", "args": [["a"], "ab", "x"], "ok": "x", "post": true}
+{"fn": "column_index", "args": [["a", "﻿bom"], "straße"], "ok": null, "post": true}
+{"fn": "column_index", "args": [["ns:key.pathsrc/a/b.ts", "İstanbulHello World"], "ab", {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "column_index", "args": [["  padded  ", "ab"], "a.b.cé", {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "column_index", "args": [[], "ab", {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "column_index", "args": [[], "  padded  src/a/b.ts"], "ok": null, "post": true}
+{"fn": "column_index", "args": [[], "é"], "ok": null, "post": true}
+{"fn": "column_index", "args": [["{name} has {count} items"], "trailing.", []], "ok": [], "post": true}
+{"fn": "column_index", "args": [[], "src/a/b.ts", true], "ok": true, "post": true}
+{"fn": "column_index", "args": [[".leading"], "line1\nline2{name} has {count} items", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "column_index", "args": [["ΣΊΣΥΦΟΣ"], "hello world", []], "ok": [], "post": true}
+{"fn": "column_index", "args": [[], ".leadingtrailing."], "ok": null, "post": true}
+{"fn": "column_index", "args": [[], "İstanbul", {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "column_index", "args": [[], "{name} has {count} items", ["a", 1]], "ok": ["a", 1], "post": true}
+{"fn": "column_index", "args": [[":", "  padded  ", "ns:key.patha😀b😀c"], "😀", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "column_index", "args": [["a..b", "src/a/b.ts", "ΣΊΣΥΦΟΣ"], "😀", {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "column_index", "args": [["  padded  ", "ünïcödé"], "ΣΊΣΥΦΟΣ", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "column_index", "args": [["a😀b😀c", "ünïcödé"], "é", 0], "ok": 0, "post": true}
+{"fn": "column_index", "args": [[], "line1\nline2", ["a", 1]], "ok": ["a", 1], "post": true}
+{"fn": "column_index", "args": [[""], "HELLO", 0], "ok": 0, "post": true}
+{"fn": "column_index", "args": [["a😀b😀c", "HELLO"], "HELLO", []], "ok": 1, "post": true}
+{"fn": "column_index", "args": [["abcΣΊΣΥΦΟΣ"], "", {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "column_index", "args": [["line1\nline2", "a:b:c"], "a.b.c", {"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "column_index", "args": [["{name} has {count} items"], "😀a😀b😀c"], "ok": null, "post": true}
+{"fn": "column_index", "args": [[], "a.b.c", {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "column_index", "args": [["é"], "", {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "column_index", "args": [["a.b.c", ".leading"], "{name} has {count} items", true], "ok": true, "post": true}
+{"fn": "column_index", "args": [["emoji 👍🏽 mix"], "a😀b😀c", ["a", 1]], "ok": ["a", 1], "post": true}
+{"fn": "column_index", "args": [["ünïcödé{name} has {count} items", "hello", "İstanbul"], ".leadingsrc/a/b.ts", {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "column_index", "args": [["tab\tseparated"], "a.b.c", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "日本語のテキストabc", null], "ok": null, "post": true}
+{"fn": "column_index", "args": [["HELLO", "日本語のテキスト"], ".leading", 0], "ok": 0, "post": true}
+{"fn": "column_index", "args": [[], "é", "E"], "ok": "E", "post": true}
+{"fn": "column_index", "args": [["a:b:c"], "a😀b😀c", 0], "ok": 0, "post": true}
+{"fn": "column_index", "args": [[], "src/a/b.ts", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [["helloa.b.c"], "ab", []], "ok": [], "post": true}
+{"fn": "column_index", "args": [["😀", "é", "a..b日本語のテキスト"], "straßea..b", 0], "ok": 0, "post": true}
+{"fn": "column_index", "args": [["a😀b😀c", "hello world", "a😀b😀c"], ""], "ok": null, "post": true}
+{"fn": "column_index", "args": [["b", "a", "B", "é", "10", "9", "a"], "é", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "héllo wörld", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "👍🏽 thumbs", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "日本語", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "İstanbul", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "straße", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "ılık ırmak", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "👨‍👩‍👧 family", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "a b", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "ΣΊΣΥΦΟΣ", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "a😀b", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "﻿bom", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "a²b x½ y①", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "aⅠb Ⅻ", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "a𐐀b 𝐀bc", {}], "ok": {}, "post": true}
+{"fn": "column_index", "args": [[], "कि ٣٤", {}], "ok": {}, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["HELLO./x/**/*.json", "tab\tseparated"], 255, -2147483648], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a😀b😀c"], 42, 0], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 7, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["日本語のテキスト"], -2147483648, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["😀", "./x/**/*.json"], -2147483648, -2147483648], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["日本語のテキスト", "ΣΊΣΥΦΟΣ", "straße"], 255, 1], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 9223372036854775807, 0], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 2, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 2147483647, 9223372036854775807], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["ns:key.path", "hello"], 100, 2147483647], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a..b", "é", "key_name-1"], 7, 2], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["tab\tseparated", "./x/**/*.json"], 100, 7], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["İstanbul"], 42, 0], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["hello world"], 7, -2147483648], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["tab\tseparated", "{name} has {count} items"], -2147483648, 255], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 1, -100], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["﻿bomΣΊΣΥΦΟΣ", ""], 42, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 9223372036854775807, 2], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["İstanbul"], 2147483647, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["﻿bom"], 2, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["line1\nline2src/a/b.ts", "İstanbul"], 7, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["", ".leading"], -1, 2], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["hello world"], -2147483648, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["abc", "ns:key.path", "hello world"], 42, 2], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["src/a/b.ts", "ünïcödé", "hello"], 2, 7], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[":", "line1\nline2", "src/a/b.ts"], -2147483648, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["日本語のテキスト", "HELLO", "line1\nline2"], 42, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 255, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 100, 100], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["line1\nline2", "ns:key.path", "line1\nline2"], 1, 100], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["abcΣΊΣΥΦΟΣ", "😀", "ünïcödé"], -1, 255], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["ünïcödé"], 2147483647, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["tab\tseparated", "a.b.c", "HELLO"], 255, 100], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 100, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["key_name-1", "emoji 👍🏽 mix"], 2, -100], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 2147483647, -100], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["ünïcödé"], -1, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a.b.c", "HELLO"], 2, 255], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["hello", "src/a/b.ts"], -100, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [[], 1, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["b", "a", "B", "é", "10", "9", "a"], 1, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], -7, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], -1, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 0, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 2147483648, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], -2147483649, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 9007199254740993, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 9223372036854775807, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], -9223372036854775808, 42], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, -7], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, -1], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, 0], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, 2147483648], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, -2147483649], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, 9007199254740993], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, 9223372036854775807], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["a", "ΣΊΣΥΦΟΣ", "ab"], 1, -9223372036854775808], "ok": null, "post": true}
+{"fn": "filter_rows_in_window", "args": [[["ΣΊΣΥΦΟΣ", "emoji 👍🏽 mix", "a😀b😀c"], ["{name} has {count} items", "ab"]], [], {"a": "b"}, ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], ["日本語のテキスト"], "x", "x"], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], [".leadingİstanbul", "İstanbul"]], [], true, "x"], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["a:b:c", ":", "abstraße"]], ["ab"], true, []], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], ["hello", "  padded  "]], ["ΣΊΣΥΦΟΣ", ""], null, ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], ["ns:key.path", "a😀b😀c"], {"a": {"b": "c"}}, true], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], ["a:b:chello"], 0, {}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["a😀b😀c", "hello", "emoji 👍🏽 mix"]], [], {}, 0], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], []], ["İstanbula😀b😀c", "ünïcödé", "😀"], [], {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], ["{name} has {count} items", "hello world", "emoji 👍🏽 mix"], []], ["ns:key.path", "é", "abc"], {"a": {"b": "c"}}, 0], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], ["key_name-1", "key_name-1", "İstanbul"], null, ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], []], ["abc", "hello"], 0, "x"], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[":"]], ["./x/**/*.json", ".leading", "a.b.c"], {}, []], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["./x/**/*.json", ":"], ["日本語のテキスト", "tab\tseparated", "  padded  "], ["src/a/b.ts", "./x/**/*.json", "ns:key.path"]], ["ΣΊΣΥΦΟΣİstanbul"], 0, {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["./x/**/*.json"], ["a.b.c", "trailing.", "src/a/b.ts"], []], [], {"a": "b"}, {"a": {"b": "c"}}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], ["ns:key.path", "a"], 0, []], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], ["line1\nline2"]], ["abc./x/**/*.json"], [], null], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["a:b:c"]], ["line1\nline2"], null, []], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["emoji 👍🏽 mix"], ["a", "trailing."]], ["src/a/b.tsa:b:c", "ns:key.path"], ["a", 1], 0], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[]], ["a", "a.b.c"], true, 0], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["ΣΊΣΥΦΟΣ"], ["ab"]], ["trailing.", "a"], [], true], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["straße", "a:b:c", "ünïcödé"]], ["trailing.", "a😀b😀c", "a:b:c"], [], {"a": {"b": "c"}}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["  padded  ab", "Hello World"]], ["İstanbul", "😀ab"], true, []], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["./x/**/*.json", "é"], ["line1\nline2", "Hello World"], []], ["ünïcödéa:b:c", "abc"], {}, {"a": {"b": "c"}}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], ["a.b.c{name} has {count} items", "straßetrailing.", "abc"], ["İstanbul", "ns:key.pathHELLO", "a"]], ["  padded  emoji 👍🏽 mix"], [], ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["line1\nline2", "abc"], ["a😀b😀c"], ["hello"]], ["straßeHello World"], "x", []], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], ["Hello World", ""], ["src/a/b.ts.leading"]], ["ab", ":"], null, "x"], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], []], ["HELLO", "emoji 👍🏽 mix"], null, {}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["ΣΊΣΥΦΟΣ", "ab"]], ["emoji 👍🏽 mix"], {"a": {"b": "c"}}, {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[]], ["a:b:c"], null, null], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["emoji 👍🏽 mixtrailing."]], [], ["a", 1], ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], ["😀😀"], ["a", 1], "x"], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["a😀b😀c"], ["./x/**/*.json", "a..b", "key_name-1tab\tseparated"], []], ["Hello World", "日本語のテキスト  padded  ", "HELLOa:b:c"], {}, {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[""], [], [":", "tab\tseparated", "日本語のテキスト"]], [], {}, {}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], [".leading", "./x/**/*.jsona😀b😀c", "😀a.b.c"], ["a..b", "tab\tseparatedline1\nline2", "straße"]], ["{name} has {count} items", "emoji 👍🏽 mix", "日本語のテキスト"], {"a": "b"}, {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[".leading"], ["line1\nline2", "a😀b😀ctrailing."], ["{name} has {count} items"]], ["😀", "key_name-1", "ab"], {"a": {"b": "c"}}, {}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[[], [".leading"], ["a:b:c"]], ["ünïcödé", "ünïcödé", "  padded  "], "x", null], "error": "ValueError: Invalid isoformat string: 'x'", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["emoji 👍🏽 mix"], ["Hello World"]], ["", "  padded  "], 0, {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["ünïcödéline1\nline2", "hello world", "Hello World"]], [":"], true, {}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["HELLO.leading", "src/a/b.ts", "hello world"]], [], {"a": {"b": "c"}}, {"a": "b"}], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[], [], {"a": "b"}, ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_in_window", "args": [[["ΣΊΣΥΦΟΣ", "emoji 👍🏽 mix", "a😀b😀c"], ["{name} has {count} items", "ab"]], ["b", "a", "B", "é", "10", "9", "a"], {"a": "b"}, ["a", 1]], "error": "TypeError: start and end must be datetime values", "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[], ["a😀b😀c"], 2], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[":"]], ["", "a..b{name} has {count} items"], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["İstanbul", "😀", "a"], []], ["src/a/b.ts", "Hello World"], 7], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[], ["src/a/b.ts"], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[]], ["  padded  ", "a..b"], 2147483647], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[".leading"]], [], 255], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["a:b:c"], ["tab\tseparated", "a:b:c", "a.b.c"], ["a.b.c"]], ["key_name-1", "./x/**/*.json"], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["a😀b😀c", "a..b"], ["İstanbul"], []], ["日本語のテキストa"], 42], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["ünïcödé", "trailing.", "  padded  line1\nline2"]], ["emoji 👍🏽 mix"], 255], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["😀"], ["aa", "hello world", "line1\nline2"]], ["trailing."], 9223372036854775807], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["😀", "İstanbul"], ["İstanbul"], []], ["src/a/b.ts", ".leading", "./x/**/*.json:"], 2147483647], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["src/a/b.ts"], ["a..b"], ["ΣΊΣΥΦΟΣ", "ΣΊΣΥΦΟΣ"]], ["straße", "日本語のテキスト", "line1\nline2"], -2147483648], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[], ["tab\tseparatedabc", "tab\tseparatedab"], 2], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[], []], ["ünïcödé"], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["a.b.c"]], ["a", "Hello World", "a.b.c"], -1], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[], [], -1], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[""], [], ["key_name-1a😀b😀c"]], ["tab\tseparated", ":", "{name} has {count} items"], 0], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["ab"], ["😀"], [":"]], [], 1], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[], ["ünïcödé", "﻿bom", "日本語のテキスト"]], ["./x/**/*.json", "İstanbul"], 0], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["ΣΊΣΥΦΟΣ", "Hello World😀", ":"], ["{name} has {count} items", "key_name-1", "hello world"]], ["﻿bom", "İstanbul:"], -100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[], []], ["ns:key.path", "./x/**/*.json", "ünïcödé"], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[], ["a😀b😀c", "Hello World"], ["{name} has {count} items{name} has {count} items", "trailing."]], [], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["abc"], ["a:b:c", "a..b", "ab"]], [], 42], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["line1\nline2", "hello", "a"], ["a😀b😀c"]], [], -2147483648], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["a:b:cé", "😀", "  padded  "], ["a"], ["emoji 👍🏽 mix"]], ["a😀b😀c", "key_name-1hello world", "{name} has {count} items"], 255], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["  padded  ", ""]], [":"], 2147483647], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["é"], [], ["﻿bom"]], ["ab"], 7], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["HELLO"]], ["emoji 👍🏽 mixa..b", ".leading"], 2], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["tab\tseparated", "ünïcödékey_name-1", "{name} has {count} items"], ["  padded  ", "{name} has {count} items"], ["  padded  a..b", "line1\nline2emoji 👍🏽 mix"]], [], -2147483648], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["Hello World", "ns:key.patha..b", "hello world﻿bom"], [], ["emoji 👍🏽 mix"]], ["key_name-1", "a.b.c", "Hello World"], 7], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["src/a/b.ts", "{name} has {count} itemsİstanbul", "straße"]], ["trailing.", "  padded  ", "a😀b😀cHELLO"], 0], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[]], ["{name} has {count} items"], 0], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["src/a/b.ts"]], ["trailing.trailing.", "ünïcödé:", "{name} has {count} items"], 0], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["﻿bom", "a"], []], [], 2], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[[]], ["tab\tseparated", "a.b.c"], 42], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello"], ["Hello WorldHELLO", "abc", "hello"]], ["ΣΊΣΥΦΟΣ", "HELLO", "ns:key.patha.b.c"], -1], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["emoji 👍🏽 mix", "{name} has {count} items", ":emoji 👍🏽 mix"]], [], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["ns:key.path"], ["key_name-1", "a:b:c", "hello world"]], ["hello", "{name} has {count} items"], 7], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["a..b", ".leading", "src/a/b.tsa.b.c"], []], ["😀", "a..bİstanbul"], 1], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[], [], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], ["b", "a", "B", "é", "10", "9", "a"], 100], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], -7], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], -1], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], 0], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], 2147483648], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], -2147483649], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], 9007199254740993], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], 9223372036854775807], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["hello world"], []], [], -9223372036854775808], "ok": {"$tuple": [[], null]}, "post": true}
+{"fn": "column_index", "args": [["IP", "Access Date", "Access Time", "Module"], "Access Date"], "ok": 1, "post": true}
+{"fn": "column_index", "args": [["IP", "Access Date", "Access Time", "Module"], "access time"], "ok": 2, "post": true}
+{"fn": "column_index", "args": [["IP", "Access Date", "Access Time", "Module"], "missing", 99], "ok": 99, "post": true}
+{"fn": "column_index", "args": [["IP", "Access Date", "Access Time", "Module"], "missing"], "ok": null, "post": true}
+{"fn": "column_index", "args": [["IP", "Access Date", "Access Time", "Module"], "Access Date", 1], "ok": 1, "post": true}
+{"fn": "column_index", "args": [["IP", "Access Date", "Access Time", "Module"], "Access Time"], "ok": 2, "post": true}
+{"fn": "filter_rows_by_month", "args": [[["1.1.1.1", "2026-09-05", "10:00:00", "a"], ["1.1.1.2", "2026-09-08", "12:30:00", "b"], ["1.1.1.3", "2026-09-12", "09:00:00", "c"], ["1.1.1.4", "2026-10-01", "11:00:00", "d"], ["bad", "not-a-date", "x", "e"]], ["IP", "Access Date", "Access Time", "Module"], 9], "ok": {"$tuple": [[["1.1.1.1", "2026-09-05", "10:00:00", "a"], ["1.1.1.2", "2026-09-08", "12:30:00", "b"], ["1.1.1.3", "2026-09-12", "09:00:00", "c"]], 2026]}, "post": true}
+{"fn": "filter_rows_in_window", "args": [[["1.1.1.1", "2026-09-05", "10:00:00", "a"], ["1.1.1.2", "2026-09-08", "12:30:00", "b"], ["1.1.1.3", "2026-09-12", "09:00:00", "c"], ["1.1.1.4", "2026-10-01", "11:00:00", "d"], ["bad", "not-a-date", "x", "e"]], ["IP", "Access Date", "Access Time", "Module"], {"$datetime": "2026-09-05T00:00:00"}, {"$datetime": "2026-09-10T23:59:59"}], "ok": [["1.1.1.1", "2026-09-05", "10:00:00", "a"], ["1.1.1.2", "2026-09-08", "12:30:00", "b"]], "post": true}
+{"fn": "row_datetime", "args": [["1.1.1.1", "2026-09-05", "10:00:00", "a"], 1, 2], "ok": {"$datetime": "2026-09-05T10:00:00"}, "post": true}
+{"fn": "row_datetime", "args": [["x", "2026-09-05"], 1, null], "ok": {"$datetime": "2026-09-05T00:00:00"}, "post": true}
+{"fn": "row_datetime", "args": [["x", "nope"], 1, null], "ok": null, "post": true}
+{"fn": "row_datetime", "args": [["1.1.1.2", "2026-09-08", "12:30:00", "b"], 1, 2], "ok": {"$datetime": "2026-09-08T12:30:00"}, "post": true}
+{"fn": "row_datetime", "args": [["1.1.1.3", "2026-09-12", "09:00:00", "c"], 1, 2], "ok": {"$datetime": "2026-09-12T09:00:00"}, "post": true}
+{"fn": "row_datetime", "args": [["1.1.1.4", "2026-10-01", "11:00:00", "d"], 1, 2], "ok": {"$datetime": "2026-10-01T11:00:00"}, "post": true}
+{"fn": "row_datetime", "args": [["bad", "not-a-date", "x", "e"], 1, 2], "ok": null, "post": true}

@@ -1,0 +1,57 @@
+{
+  "unit": "scripts/data/process/lib/",
+  "files": 7,
+  "fingerprint": "cb3b3f5dc1495d7a",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 194,
+  "cases_hash": "80d09ef1db76f948",
+  "coverage": {
+    "lines": 330,
+    "reached": 294,
+    "files": [
+      {
+        "file": "scripts/data/process/lib/castle_parse.py",
+        "lines": 66,
+        "reached": 59,
+        "missed": "38, 44-45, 57-59, 61"
+      },
+      {
+        "file": "scripts/data/process/lib/dhub_parse.py",
+        "lines": 56,
+        "reached": 46,
+        "missed": "25-27, 32-36, 46, 50"
+      },
+      {
+        "file": "scripts/data/process/lib/log_parse.py",
+        "lines": 47,
+        "reached": 47,
+        "missed": ""
+      },
+      {
+        "file": "scripts/data/process/lib/logv2_parse.py",
+        "lines": 39,
+        "reached": 37,
+        "missed": "30, 34"
+      },
+      {
+        "file": "scripts/data/process/lib/logv6_parse.py",
+        "lines": 59,
+        "reached": 53,
+        "missed": "29-31, 36, 46, 50"
+      },
+      {
+        "file": "scripts/data/process/lib/modulegaze_parse.py",
+        "lines": 63,
+        "reached": 52,
+        "missed": "29-31, 36, 45-49, 59-60"
+      }
+    ]
+  },
+  "generated": 194,
+  "dropped": 0,
+  "inapplicable": 0
+}
