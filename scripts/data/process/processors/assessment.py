@@ -879,15 +879,30 @@ def validate_csv_file(path: Path) -> None:
             raise ValueError("zero data rows")
 
 
+def resolve_source_node_id() -> str:
+    node_id = os.environ.get("OC4D_SOURCE_NODE_ID", "").strip().lower()
+    if not node_id:
+        try:
+            node_id = Path("/var/lib/zerotier-one/identity.public").read_text(encoding="utf-8").split(":", 1)[0].strip().lower()
+        except OSError:
+            return ""
+    return node_id if re.fullmatch(r"[a-f0-9]{10}", node_id) else ""
+
+
 def write_result_csv(
     path: Path,
     timestamp: str,
     questions: list[dict[str, Any]],
     answers: Any,
     source_identity: dict[str, str] | None = None,
+    source_result_id: str = "",
+    source_node_id: str = "",
 ) -> None:
     headers = ["Timestamp"]
     row = [timestamp]
+    if source_result_id and source_node_id:
+        headers.extend(["OC4D Pi Result Id", "OC4D Pi Node Id"])
+        row.extend([source_result_id, source_node_id])
     if source_identity:
         headers.extend(
             ["Source Email", "Source Username", "Source Name", "Source User Id"]
@@ -1500,6 +1515,9 @@ def process_api_results(
                 base,
                 created_at,
             )
+            source_node_id = resolve_source_node_id() if not is_unassigned else ""
+            if source_node_id and re.fullmatch(r"[a-fA-F0-9-]{36}", result_id):
+                s3_key = s3_key.removesuffix(".csv") + f"__{result_id}.csv"
             file_name = s3_key.split("/")[-1]
             csv_path = staging_dir / file_name
             source_identity = None
@@ -1516,6 +1534,8 @@ def process_api_results(
                 questions,
                 answers,
                 source_identity=source_identity,
+                source_result_id=result_id if not is_unassigned else "",
+                source_node_id=source_node_id,
             )
 
             manifest_entries.append(

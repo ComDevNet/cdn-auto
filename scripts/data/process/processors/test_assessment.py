@@ -8,6 +8,17 @@ import assessment
 
 
 class AssessmentAnswerSyncTests(unittest.TestCase):
+    def test_final_result_provenance_survives_csv_export(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "fixture.csv"
+            result = "72b71dbc-28a0-4e81-a1e3-b717bdfb0acd"
+            assessment.write_result_csv(path, "2026-12-10T08:00:00Z", [], [],
+                                        source_result_id=result, source_node_id="1111111111")
+            with path.open(encoding="utf-8", newline="") as handle:
+                row = next(csv.DictReader(handle))
+            self.assertEqual(row["OC4D Pi Result Id"], result)
+            self.assertEqual(row["OC4D Pi Node Id"], "1111111111")
+
     def test_same_named_assessments_with_identical_questions_share_scheme(self):
         payload = {
             "assessmentsById": {

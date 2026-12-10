@@ -86,6 +86,8 @@ Full contracts, the manual-upload differences, and the verified-cleanup job are 
 
 S3 is also read, not just written: the assessment processor lists `{parentOrg}/Assessments/`, `StudentReports/` and `RACHEL/` prefixes to learn existing student folders, and can read a student roster object from `OC4D_CLOUD_STUDENT_MAP_S3_URI` ([scripts/data/process/processors/assessment.py:276-337](https://github.com/ComDevNet/cdn-auto/blob/main/scripts/data/process/processors/assessment.py#L276-L337), [scripts/data/process/processors/assessment.py:374-397](https://github.com/ComDevNet/cdn-auto/blob/main/scripts/data/process/processors/assessment.py#L374-L397)). The verified-cleanup job downloads objects to compare hashes ([scripts/data/automation/verify_s3_cleanup.py:52-67](https://github.com/ComDevNet/cdn-auto/blob/main/scripts/data/automation/verify_s3_cleanup.py#L52-L67)).
 
+For mapped Pi results, the assessment CSV can carry the immutable result UUID and the ZeroTier node ID for Self learning. The node ID comes from the local ZeroTier public identity file or `OC4D_SOURCE_NODE_ID` in the service configuration. The cloud still records assessment uploads when neither source provides a valid node ID.
+
 ## Local PostgreSQL (OC4D database)
 
 The `oc4d-server` stack runs Postgres in a Docker container, by default named `oc4d_db`, database `oc4d`, user `postgres`. cdn-auto touches it in two unrelated ways.
